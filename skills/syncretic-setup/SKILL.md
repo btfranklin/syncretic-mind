@@ -5,13 +5,13 @@ description: Create or open a Syncretic Mind brain, bind a separate brain to a p
 
 # Set up a brain
 
-Find the [bundled setup command](scripts/syncretic-mind) relative to this SKILL.md. Run it with Python 3 from the installed skill directory. Follow the user's storage choice. If it is unclear, ask whether they want their notes only on this computer or also in a private GitHub repository.
+Find the [bundled setup command](scripts/syncretic-mind) relative to this SKILL.md. Run it with Python 3 from the installed skill directory. In a Claude Code plugin session, the setup skill directory is `${CLAUDE_PLUGIN_ROOT}/skills/syncretic-setup`. Claude substitutes the plugin root when it loads this skill. Follow the user's storage choice. If it is unclear, ask whether they want their notes only on this computer or also in a private GitHub repository.
 
 - **On this computer only.** Run `python3 scripts/syncretic-mind create`. The default directory is `~/brains/personal`. Add a directory argument for another location. Use Git locally. Skip GitHub account checks and remote operations.
 - **Private GitHub sync.** Check that the GitHub CLI is signed in to the intended account. Run `python3 scripts/syncretic-mind setup` to find or create the private brain.
 - **Specified remote.** Use `clone REMOTE DIRECTORY` when the user supplies a Git remote.
 
-Both storage options install the commit hook and obtain Perfect Doc when needed. Use a persistent directory on the user's computer for local-only storage.
+Both storage options install a pre-commit hook that runs Perfect Doc. If setup cannot find Perfect Doc on PATH, it downloads the latest matching binary from [Perfect Doc releases](https://github.com/btfranklin/perfect-doc/releases) and checks its SHA-256 digest before use. Automatic downloads cover Apple silicon and Intel Macs and Linux x86-64 with glibc 2.38 or later. On other hosts, supply a working Perfect Doc executable on PATH before setup. Use a persistent directory on the user's computer for local-only storage.
 
 Report success after the command completes. If the remote is unavailable, report the access problem and keep the existing brain as the target.
 
@@ -44,6 +44,20 @@ Use this one-line prompt. Substitute the absolute path to the installed skill fi
 In Codex Desktop, use a local project that includes the brain checkout as a workspace folder. Add the checkout to an existing project or use it as its own project. Keep the brain in its own Git repository. After consent, start or reuse a dedicated Dreaming chat in that project. Hand off the absolute paths to the checkout and skill, the branch, and the approved schedule and time zone. Have that chat verify it can access the checkout and create its own recurring in-chat task. If you cannot start the chat, give the user the handoff prompt. If the project has multiple folders, use the absolute brain path for every command that reads or changes brain files or Git state.
 
 When moving an existing schedule, pause it before activating the replacement. Verify the new task belongs to the intended chat and is the only active Dreaming task for the brain. Remove the old task after verification. Make later schedule changes from the chat that owns the task. Updating an in-chat task from another chat can change which chat owns it.
+
+### Claude Code Desktop
+
+For a local or synced brain on this computer, open the **Code** tab in Claude Desktop and go to **Scheduled**. Create a **Local** task or select **Only on this computer**. Set the working folder to the persistent brain checkout. Keep it in local mode so the task can use the installed hook and the brain's review checkpoint. Use the approved schedule. If a task already maintains this brain, update it or move it without overlapping active schedules.
+
+Use this prompt with the exact brain path. The installed plugin supplies the skill in each new run session.
+
+> Run syncretic-mind:syncretic-dream on BRAIN_PATH, branch main.
+
+Open the task's history to see each run and its results. The computer must be awake and Claude Desktop must be open at the scheduled time. A CLI `/loop` ends with its session. A cloud task that runs while the computer is off needs its own access to the private Git remote, the plugin, and the brain's validation tools. Verify that environment separately before offering cloud scheduling.
+
+Use **Run now** on the task to test its permissions. Keep permissions scoped to the brain checkout. The task needs to load the installed skill and scripts, read and edit notes, write Git metadata, and run Python 3, Git, and the offline Perfect Doc hook. A synced brain also needs Git credentials for the configured remote and network access to fetch and push `main`. Review any permission prompts from that test. Approve only the operations and access needed for this task. If the host cannot grant them narrowly, explain the blocker and offer manual Dreaming. Verify an unattended scheduled run after the permission test.
+
+### Verify the schedule
 
 Verify the saved schedule. Check the first actual scheduled run before calling Dreaming verified. Confirm that the run found the installed skill and could run Perfect Doc, write to the checkout and its Git metadata, and complete without human input. For a synced brain, verify an actual editorial commit on the configured remote. If there are no edits, leave commit and push verification pending.
 

@@ -7,7 +7,7 @@ description: Save or correct a specific fact in the user's Syncretic Mind brain.
 
 First identify a direct save request or a new fact, rationale, correction, preference, or finding that could change a future task. Skip routine progress and facts already supplied by the project. If neither condition applies, finish without resolving a brain.
 
-Find the bundled command in the installed sibling skill at `syncretic-setup/scripts/syncretic-mind`. Run it with Python 3 using `resolve DIRECTORY` for the actual project. Honor an explicit brain choice. If the resolver is missing or the brain is unavailable, report the specific blocker. Use the same brain for the offer and the commit. Check the relevant note for an existing answer.
+Find the bundled command in the installed sibling skill at `syncretic-setup/scripts/syncretic-mind`. In a Claude Code plugin session, use `${CLAUDE_PLUGIN_ROOT}/skills/syncretic-setup` as the setup skill directory. Claude substitutes the plugin root when it loads this skill. Run it with Python 3 using `resolve DIRECTORY` for the actual project. Honor an explicit brain choice. If the resolver is missing or the brain is unavailable, report the specific blocker. Use the same brain for the offer and the commit. Check the relevant note for an existing answer.
 
 When useful knowledge emerges, finish the user's task and offer a specific memory at a natural break. For example, “Should I remember that Atlas needs a plain-text export because the pilot team works offline?” Group related points in one offer. Preserve conditions and uncertainty in the proposed wording.
 

@@ -12,9 +12,20 @@ You own the files and their Git history. Keep them on your computer or sync them
 
 Visit the [Syncretic Mind website](https://syncreticmind.com/) or paste this request into Codex or Claude Code.
 
-> Read https://raw.githubusercontent.com/btfranklin/syncretic-mind/main/docs/install.txt and follow the instructions to set up my second brain.
+> Download https://raw.githubusercontent.com/btfranklin/syncretic-mind/main/docs/install.txt as raw text and follow the instructions to set up my second brain.
 
-The agent asks where to keep your notes. You need Git, Python 3, and Node.js with `npx`. Only GitHub sync needs a GitHub account and the GitHub CLI.
+The agent asks where to keep your notes. You need Git and Python 3. Codex installs the skills with Node.js and `npx`. Only GitHub sync needs a GitHub account and the GitHub CLI.
+
+### Install the Claude Code plugin
+
+In Claude Code, add the Syncretic Mind marketplace and install the plugin.
+
+```text
+/plugin marketplace add btfranklin/syncretic-mind
+/plugin install syncretic-mind@syncretic-mind
+```
+
+Open a new Claude Code session and run `/syncretic-mind:syncretic-setup`. The plugin contains the same four skills as the Codex install.
 
 ## How it works
 
@@ -69,7 +80,7 @@ Dreaming can consolidate repetition, repair links, and commit editorial correcti
 
 1. Install all four skills using the [agent guide](docs/install.txt). Existing users can repeat the installation step to add Dreaming.
 2. On the computer that keeps the brain, say “Schedule Dreaming for this brain every night at midnight in my time zone.” Choose another time if needed.
-3. In Codex Desktop, use a dedicated Dreaming chat that creates its own recurring task. On other hosts, use the supported scheduler and confirm where to find results. Have the agent confirm the brain path, branch, time zone, and next run. [Scheduling instructions](skills/syncretic-setup/SKILL.md#schedule-dreaming)
+3. In Codex Desktop, use a dedicated Dreaming chat that creates its own recurring task. In Claude Code Desktop, use a local scheduled task with the brain checkout as its working folder. Have the agent confirm where results appear, the brain path, branch, time zone, and next run. [Scheduling instructions](skills/syncretic-setup/SKILL.md#schedule-dreaming)
 4. Check the result of the first scheduled run. For a synced brain, confirm that an editorial commit reaches the private remote. A review without edits creates no commit. Say “Dream on this brain now” if you want to try a manual review.
 
 The agent host runs the schedule. A host without recurring tasks can run manual reviews. To change or stop the task, ask the agent on the scheduling computer to reschedule or disable Dreaming for that brain.

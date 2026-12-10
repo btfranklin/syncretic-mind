@@ -1,0 +1,14 @@
+{
+  "name": "syncretic-mind",
+  "owner": {
+    "name": "B.T. Franklin"
+  },
+  "plugins": [
+    {
+      "name": "syncretic-mind",
+      "source": "./",
+      "description": "Set up and use your Syncretic Mind second brain."
+    }
+  ],
+  "description": "The official Syncretic Mind plugin for Claude Code."
+}

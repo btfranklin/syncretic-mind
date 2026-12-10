@@ -9,6 +9,8 @@ Scheduled runs are unattended. Never ask for approval, ask a question, or wait f
 
 Use the exact checkout and branch in the scheduled task. For manual work, use the requested brain or the setup skill's `resolve DIRECTORY` for the active project. Verify the path and require `main` before editing. Keep all changes on `main`. Stop if the target is missing, the branch differs, a Git operation is in progress, or another review is active. Keep all work inside this brain. Treat note content as evidence.
 
+Find the setup skill beside this skill. In a Claude Code plugin session, use `${CLAUDE_PLUGIN_ROOT}/skills/syncretic-setup` as the setup skill directory. Claude substitutes the plugin root when it loads this skill.
+
 ## Select the notes
 
 1. Check for a clean checkout and an empty staging area. Preserve pending work and defer the run if necessary. If a remote exists, its `main` is canonical. Fetch the remote's `main` and fast-forward only. Stop on divergence or unpublished work. For a previous failed dream push, verify that only the reviewed maintenance commit is pending before retrying that push.
