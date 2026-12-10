@@ -35,17 +35,21 @@ If the user has not decided, explain that Dreaming tidies notes and links while 
 
 Wait for approval before enabling Dreaming. Keep this choice separate from permission to save a first note. Use the host's scheduling tool on one persistent checkout. Check which host owns the task if necessary. Update an existing task instead of creating a duplicate. Use the requested time and time zone. Enable catch-up if available. Use quiet completion only if findings and failures still reach the user.
 
+Give each brain a dedicated place where scheduled Dreaming runs recur and the user can find results. Prefer a dedicated session that owns its own recurring task when the host supports this. On other hosts, choose the closest supported setup with the user. Explain where runs happen, where results appear, and which device must be available.
+
 Use this one-line prompt. Substitute the absolute path to the installed skill file, the absolute checkout path, and `main`. Keep the review rules in the skill.
 
 > Run syncretic-dream (SKILL_PATH) on BRAIN_PATH, branch BRANCH.
 
-In Codex Desktop, use a local project that includes the brain checkout as a workspace folder. Add the checkout to an existing project or use it as its own project. Keep the brain in its own Git repository. Set the task to use the persistent checkout in local mode. If the project has multiple folders, use the absolute brain path for every command that reads or changes brain files or Git state.
+In Codex Desktop, use a local project that includes the brain checkout as a workspace folder. Add the checkout to an existing project or use it as its own project. Keep the brain in its own Git repository. After consent, start or reuse a dedicated Dreaming chat in that project. Hand off the absolute paths to the checkout and skill, the branch, and the approved schedule and time zone. Have that chat verify it can access the checkout and create its own recurring in-chat task. If you cannot start the chat, give the user the handoff prompt. If the project has multiple folders, use the absolute brain path for every command that reads or changes brain files or Git state.
+
+When moving an existing schedule, pause it before activating the replacement. Verify the new task belongs to the intended chat and is the only active Dreaming task for the brain. Remove the old task after verification. Make later schedule changes from the chat that owns the task. Updating an in-chat task from another chat can change which chat owns it.
 
 Verify the saved schedule. Check the first actual scheduled run before calling Dreaming verified. Confirm that the run found the installed skill and could run Perfect Doc, write to the checkout and its Git metadata, and complete without human input. For a synced brain, verify an actual editorial commit on the configured remote. If there are no edits, leave commit and push verification pending.
 
 The scheduler can use scoped automatic approval if the host supports it. Workspace access alone may leave Git metadata or network access restricted. If an operation needs human approval during a scheduled run, report the specific blocker and leave the review checkpoint unchanged. Use manual Dreaming until the host can run the task with the required scoped permissions.
 
-In the setup summary, name Dreaming and report whether it is active, already scheduled, awaiting approval, declined, paused, or unavailable. For active schedules, include the checkout, branch, time zone, and next run. State whether unattended verification passed or is pending. Use the same scheduling tool to change, pause, or remove the task on request.
+In the setup summary, name Dreaming and report whether it is active, already scheduled, awaiting approval, declined, paused, or unavailable. For active schedules, include the destination for runs and results, checkout, branch, time zone, and next run. State whether unattended verification passed or is pending. Use the same scheduling tool to change, pause, or remove the task on request.
 
 ## Hosted cloud sessions
 

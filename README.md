@@ -69,7 +69,7 @@ Dreaming can consolidate repetition, repair links, and commit editorial correcti
 
 1. Install all four skills using the [agent guide](docs/install.txt). Existing users can repeat the installation step to add Dreaming.
 2. On the computer that keeps the brain, say “Schedule Dreaming for this brain every night at midnight in my time zone.” Choose another time if needed.
-3. Have the agent confirm the brain path, branch, time zone, and next run. If you configure your scheduler by hand, use the [task prompt](skills/syncretic-setup/SKILL.md#schedule-dreaming) in a recurring agent task with access to the checkout and installed skills.
+3. In Codex Desktop, use a dedicated Dreaming chat that creates its own recurring task. On other hosts, use the supported scheduler and confirm where to find results. Have the agent confirm the brain path, branch, time zone, and next run. [Scheduling instructions](skills/syncretic-setup/SKILL.md#schedule-dreaming)
 4. Check the result of the first scheduled run. For a synced brain, confirm that an editorial commit reaches the private remote. A review without edits creates no commit. Say “Dream on this brain now” if you want to try a manual review.
 
 The agent host runs the schedule. A host without recurring tasks can run manual reviews. To change or stop the task, ask the agent on the scheduling computer to reschedule or disable Dreaming for that brain.
