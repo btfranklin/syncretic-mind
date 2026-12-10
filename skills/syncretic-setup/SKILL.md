@@ -57,7 +57,7 @@ Open the task's history to see each run and its results. The computer must be aw
 
 Use **Run now** on the task to test its permissions. Manual mode can pause for approval before editing notes or running Git commands. Keep permissions scoped to the brain checkout. The task needs to load the installed skill and scripts, read and edit notes, write Git metadata, and run Python 3, Git, and the offline Perfect Doc hook. A synced brain also needs Git credentials for the configured remote and network access to fetch and push `main`. Review any permission prompts from that test. Approve only the operations and access needed for this task. If the host cannot grant them narrowly, explain the blocker and offer manual Dreaming. Verify a scheduled run without permission prompts after the permission test.
 
-Auto mode completed an unattended scheduled commit and push to a disposable local Git remote. If Auto mode is available for the task, verify it with the user's checkout and remote. A private GitHub remote requires its own network and credential check.
+Auto mode completed unattended scheduled edits, validation, commits, and pushes in tests with a local Git remote and a private GitHub repository. The tests used the normal Git credentials for each checkout. They needed no permission prompts or additional rules. Verify Auto mode with the user's checkout and remote because their network and credential settings can differ.
 
 ### Verify the schedule
 
