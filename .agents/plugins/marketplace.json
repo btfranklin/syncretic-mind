@@ -1,0 +1,12 @@
+{
+  "name": "syncretic-mind",
+  "interface": { "displayName": "Syncretic Mind" },
+  "plugins": [
+    {
+      "name": "syncretic-mind",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

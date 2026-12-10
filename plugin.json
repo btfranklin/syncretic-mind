@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "syncretic-mind",
+  "description": "Recall, remember, and maintain your own Git-backed second brain.",
+  "author": { "name": "B.T. Franklin" },
+  "homepage": "https://syncreticmind.com/",
+  "repository": "https://github.com/btfranklin/syncretic-mind",
+  "license": "MIT"
+}
