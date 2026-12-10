@@ -6,7 +6,7 @@ Syncretic Mind gives your AI agent a private second brain. Keep notes on your co
 
 ## Get started
 
-Visit the [Syncretic Mind website](https://btfranklin.github.io/syncretic-mind/) or paste this request into Codex or Claude Code.
+Visit the [Syncretic Mind website](https://syncreticmind.com/) or paste this request into Codex or Claude Code.
 
 > Read https://raw.githubusercontent.com/btfranklin/syncretic-mind/main/docs/install.txt and follow the instructions to set up my second brain.
 
