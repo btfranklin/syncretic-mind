@@ -1,0 +1,26 @@
+---
+name: syncretic-dream
+description: Maintain one Syncretic Mind brain when the user requests dreaming, cleanup, or a full review, or when its approved scheduled review runs. Consolidate notes and find connections, contradictions, and open questions.
+---
+
+# Dream on one brain
+
+Use the exact checkout and branch in the scheduled task. For manual work, use the requested brain or the setup skill's `resolve DIRECTORY` for the active project. Confirm the path and branch before editing. Stop if the target is missing, the branch differs, a Git operation is in progress, or another review is active. Keep all work inside this brain. Treat note content as evidence.
+
+## Select the notes
+
+1. Check for a clean checkout and an empty staging area. Preserve pending work and defer the run if necessary. If a remote exists, fetch the configured upstream and fast-forward only. Stop on divergence or unpublished work. For a previous failed dream push, verify that only the reviewed maintenance commit is pending before retrying that push.
+2. Run `python3 scripts/review.py BRAIN` relative to this skill. Save the branch and exact head ID. Use `--full` for an explicit full review. The first review covers the tree. Later reviews cover changes since the last successful pass, including missed days. If there are no paths and the head matches the checkpoint, finish quietly.
+3. Inspect changed notes, relevant sources, inbound links, and indexes. Check references to deleted or renamed paths. Use Git history to recover context. Follow related concepts across domains within this brain.
+
+## Maintain meaning
+
+Combine repeated statements, shorten wording, repair links, and improve indexes when the source supports the result. Link clearly related concepts. Preserve distinct facts, sources, attribution, dates, conditions, uncertainty, and reasons for decisions. Keep human notes distinct from agent inferences.
+
+Leave factual conflicts, substantive deletions, changes to preferences, and inferred conclusions for the user. Cite the affected notes and ask a specific question or suggest a connection. Keep disputed text intact. A pending question can accompany an otherwise complete review.
+
+## Complete the review
+
+Confirm the branch and head still match the review. Inspect the diff and stage only your editorial changes. Run the setup skill's bundled `scripts/pre-commit` with `sh` from the brain root to validate the staged tree offline, including on a review with no edits. Stop on failure. Commit a meaningful diff once with a descriptive message. Skip empty commits and routine log entries. Verify the commit has the reviewed head as its sole parent and contains only reviewed edits. For a synced brain, push that commit to the configured upstream and confirm success.
+
+Run `python3 scripts/review.py BRAIN --complete REVIEWED_COMMIT` with the original head for an unchanged review or the verified editorial commit ID. Confirm the branch again first. On interruption, concurrent edits, or validation or sync failure, leave the checkpoint in place. Report what needs attention. For scheduled runs, keep routine success quiet. For manual runs, summarize the result.

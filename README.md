@@ -1,0 +1,87 @@
+# Syncretic Mind
+
+Syncretic Mind provides agent skills for a private, Git-backed second brain.
+
+- [Setup](skills/syncretic-setup/SKILL.md) creates or clones the brain and installs its commit check.
+- [Recall](skills/syncretic-recall/SKILL.md) looks up prior knowledge when it could affect the work.
+- [Remember](skills/syncretic-remember/SKILL.md) offers to save useful knowledge and waits for approval.
+- [Dream](skills/syncretic-dream/SKILL.md) maintains notes and finds connections.
+
+Run `make check` to check the project. The offline documentation check is `perfect-doc check . --offline --no-banner`.
+
+## Install the skills
+
+Open the [landing page](docs/index.html) or give your agent the [installation guide](docs/install.txt). The agent uses `npx skills` to install setup, recall, remember, and dream. The setup skill includes the toolkit. It works from its installed directory.
+
+## Keep your brain on this computer
+
+Tell your agent “Set up my brain on this computer only.” The setup skill creates or reopens a local Git repository at `~/brains/personal`. Each approved save is a local commit. Recall, links, validation, and history work on disk. This option needs no GitHub account or remote. The initial tool downloads need internet access. Later work can run offline.
+
+## Set up your GitHub brain
+
+With GitHub CLI (`gh`) signed in to GitHub.com, run this command from the toolkit checkout.
+
+```sh
+bin/syncretic-mind setup
+```
+
+Setup finds your personal brain and opens it in `~/brains/personal`. On first use it creates the private repository `syncretic-mind-brain` in your account and pushes a validated starter note. Run the same command in a fresh session. To choose a checkout directory, pass it after `setup`.
+
+Setup recognizes repositories you own by the default name, the description `Personal Syncretic Mind brain`, or the GitHub topic `syncretic-mind-brain`. The description lets setup find a brain after a rename. Add the topic to identify an existing private brain with a different name and description. Setup stops if multiple repositories match.
+
+## Use an existing local brain in the cloud
+
+Tell your agent “I want to use this brain from a cloud session too.” On the computer with the brain, the agent runs `bin/syncretic-mind enable-sync`. This requires a clean checkout and GitHub CLI access to the intended account. The command creates a private GitHub repository when needed and publishes the existing commits, branches, and tags. It connects the same checkout to the remote. In the cloud session, use the usual setup command.
+
+## Use a project brain
+
+Tell your agent “Use a separate brain for this project.” To set it up yourself, run these commands from the toolkit checkout. Replace the example paths with your project and brain locations.
+
+```sh
+bin/syncretic-mind create ~/brains/manage-ai
+bin/syncretic-mind bind ~/Development/manageai ~/brains/manage-ai
+bin/syncretic-mind resolve ~/Development/manageai
+```
+
+Recall and remember use the task's project directory. They check enclosing Git repositories from the closest outward and use the first binding. With no binding, they use `~/brains/personal`. If a bound brain is unavailable, the agent reports the problem and keeps project notes out of the personal brain.
+
+The binding lives in the project repository's local Git configuration. It is shared by its Git worktrees. Repeat the binding for a separate clone or cloud checkout. The brain has its own Git history and can be set up locally or cloned from a private remote.
+
+## Review a brain
+
+Say “Dream on my project brain” for a manual review. Ask for a full review to revisit every note. During setup, you can approve a daily review at midnight in your time zone. You can change the time or pause the schedule. Each brain needs one scheduler with access to its persistent checkout.
+
+Dreaming can consolidate repetition, repair links, and commit editorial corrections. It brings conflicts and possible new insights to you. A local Git reference records the last successful review for each branch. After a missed run, the next review covers all changes since that commit.
+
+### Set up a nightly review
+
+1. Install all four skills using the [agent guide](docs/install.txt). Existing users can repeat the installation step to add dreaming.
+2. On the computer that keeps the brain, say “Schedule dreaming for this brain every night at midnight in my time zone.” Choose another time if needed.
+3. Have the agent confirm the brain path, branch, time zone, and next run. If you configure your scheduler by hand, use the [task prompt](skills/syncretic-setup/SKILL.md#schedule-dreaming) in a recurring agent task with access to the checkout and installed skills.
+4. Say “Dream on this brain now” to check the workflow. Review the resulting Git changes or questions. A review without edits creates no commit.
+
+The agent host runs the schedule. A host without recurring tasks can run manual reviews. To change or stop the task, ask the agent on the scheduling computer to reschedule or disable dreaming for that brain.
+
+## Validate before committing
+
+Every documentation commit must pass Perfect Doc. The [pre-commit script](skills/syncretic-setup/scripts/pre-commit) checks the staged tree with the repository's `perfect-doc.toml`. It checks links across the tree, including links to deleted or renamed files. A failed check stops the commit.
+
+Use the [setup command](bin/syncretic-mind) on a machine with Python 3 and Git. Setup uses an existing Perfect Doc installation when available. Otherwise it downloads the official release for the host, verifies its SHA-256 checksum, and installs the executable inside the checkout’s Git directory. This first download needs internet access. Later commits run offline. Automatic downloads support macOS on Apple silicon or Intel and Linux on x86-64. The current Linux binary requires glibc 2.38 or later. To create a local-only brain, run this command from the toolkit checkout.
+
+```sh
+bin/syncretic-mind create ~/brains/personal
+```
+
+To clone a specific repository, use its Git remote URL. Replace the example URL with the URL of your brain.
+
+```sh
+bin/syncretic-mind clone https://github.com/YOUR-ACCOUNT/YOUR-BRAIN.git ~/brains/personal
+```
+
+Use a new or empty destination directory. Setup installs the hook automatically for direct Git commits. It keeps the brain's existing Perfect Doc configuration. If the brain has no configuration, setup stages the default configuration for the first commit. A local brain can operate offline.
+
+For Codex Cloud and Claude Code cloud, follow the [hosted setup instructions](skills/syncretic-setup/SKILL.md#hosted-cloud-sessions). They cover private repository access, the first download, and Linux compatibility.
+
+## Publish the site
+
+The `docs` directory contains the static site. Publish it from the `main` branch and `/docs` folder in GitHub Pages settings. The site uses relative links and needs no application server or build step. Publish the skills and their bundled files in the repository named in the installation guide before sharing the site.

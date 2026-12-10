@@ -1,0 +1,8 @@
+include = ["**/*.md"]
+exclude = ["**/.git/**"]
+
+[markdown]
+single_h1 = true
+no_heading_skips = true
+nonempty_sections = true
+undefined_references = true

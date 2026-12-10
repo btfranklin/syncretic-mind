@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""Create a brain checkout with its Git commit checks installed."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import tarfile
+import tempfile
+from urllib.request import urlopen
+
+
+SKILL = Path(__file__).resolve().parents[1]
+CHECK = SKILL / "scripts/pre-commit"
+
+
+def git(repo, *args):
+    subprocess.run(["git", "-C", repo, *args], check=True)
+
+
+def install_validator(repo):
+    directory = repo / ".git" / "syncretic-tools"
+    directory.mkdir()
+    binary = directory / "perfect-doc"
+    existing = shutil.which("perfect-doc")
+    if existing:
+        binary.symlink_to(Path(existing).absolute())
+        return
+
+    system = platform.system()
+    machine = platform.machine().lower()
+    architecture = {"arm64": "aarch64", "amd64": "x86_64"}.get(machine, machine)
+    targets = {"Darwin": "apple-darwin", "Linux": "unknown-linux-gnu"}
+    if system not in targets:
+        raise ValueError(f"No automatic Perfect Doc installation for {system}.")
+    suffix = f"-{architecture}-{targets[system]}.tar.gz"
+    releases = "https://api.github.com/repos/btfranklin/perfect-doc/releases/latest"
+    with urlopen(releases, timeout=60) as response:
+        release = json.load(response)
+    asset = next((item for item in release["assets"] if item["name"].endswith(suffix)), None)
+    if asset is None:
+        raise ValueError(f"No Perfect Doc release archive for {system} {machine}.")
+    with tempfile.TemporaryFile() as archive:
+        digest = hashlib.sha256()
+        with urlopen(asset["browser_download_url"], timeout=60) as response:
+            for block in iter(lambda: response.read(1024 * 1024), b""):
+                archive.write(block)
+                digest.update(block)
+        if asset.get("digest") != "sha256:" + digest.hexdigest():
+            raise ValueError("Perfect Doc archive checksum verification failed.")
+        archive.seek(0)
+        with tarfile.open(fileobj=archive, mode="r:gz") as package:
+            for member in package:
+                if member.isfile() and Path(member.name).name == "perfect-doc":
+                    with package.extractfile(member) as source, binary.open("xb") as target:
+                        shutil.copyfileobj(source, target)
+                    break
+            else:
+                raise ValueError("The Perfect Doc executable is missing from the archive.")
+    binary.chmod(0o755)
+    subprocess.run([binary, "--version"], check=True)
+
+
+def install_hook(repo):
+    git_dir = repo / ".git"
+    active = subprocess.check_output(
+        ["git", "-C", repo, "rev-parse", "--git-path", "hooks"], text=True
+    ).rstrip("\n")
+    hooks = git_dir / "hooks"
+    current = repo / active
+    if current.resolve() != hooks.resolve():
+        # Keep inherited hooks available without changing a shared directory.
+        hooks = git_dir / "syncretic-hooks"
+        hooks.mkdir()
+        if current.is_dir():
+            for entry in current.iterdir():
+                target = entry if Path(active).is_absolute() else os.path.relpath(entry, hooks)
+                (hooks / entry.name).symlink_to(target)
+        git(repo, "config", "--local", "core.hooksPath", ".git/syncretic-hooks")
+
+    hooks.mkdir(exist_ok=True)
+    hook = hooks / "pre-commit"
+    if not hook.exists() and not hook.is_symlink():
+        shutil.copyfile(CHECK, hook)
+        hook.chmod(0o755)
+        return
+
+    # Let an existing hook update the index before Perfect Doc checks it.
+    previous = hooks / "pre-commit.before-syncretic"
+    check = hooks / "syncretic-perfect-doc"
+    if previous.exists() or previous.is_symlink() or check.exists() or check.is_symlink():
+        raise ValueError("The existing hooks use names reserved for the Perfect Doc check.")
+    hook.rename(previous)
+    shutil.copyfile(CHECK, check)
+    check.chmod(0o755)
+    hook.write_text(
+        '#!/bin/sh\nset -eu\nhooks=$(dirname "$0")\n'
+        'if [ -x "$hooks/pre-commit.before-syncretic" ]; then\n'
+        '    "$hooks/pre-commit.before-syncretic" "$@"\nfi\n'
+        'exec "$hooks/syncretic-perfect-doc" "$@"\n'
+    )
+    hook.chmod(0o755)
+
+
+BRAIN_NAME = "syncretic-mind-brain"
+
+
+def verify_existing_validation(repo):
+    config = repo / "perfect-doc.toml"
+    binary = repo / ".git/syncretic-tools/perfect-doc"
+    hook = Path(subprocess.check_output(
+        ["git", "-C", repo, "rev-parse", "--path-format=absolute", "--git-path", "hooks/pre-commit"],
+        text=True,
+    ).rstrip("\n"))
+    if not config.is_file() or not os.access(binary, os.X_OK) or not os.access(hook, os.X_OK):
+        raise ValueError("The existing brain is missing its Perfect Doc configuration, validator, or executable hook.")
+    expected = CHECK.read_bytes()
+    if hook.read_bytes() == expected:
+        return
+    managed_check = hook.with_name("syncretic-perfect-doc")
+    if ("$hooks/syncretic-perfect-doc" not in hook.read_text(errors="replace")
+            or not os.access(managed_check, os.X_OK) or managed_check.read_bytes() != expected):
+        raise ValueError("The active pre-commit hook does not run the managed Perfect Doc check.")
+
+
+def github(*args):
+    if not shutil.which("gh"):
+        raise ValueError("Install the GitHub CLI (gh) and sign in to GitHub.com to set up a brain.")
+    return subprocess.check_output(
+        ["gh", "api", "--hostname", "github.com", *args], text=True
+    ).strip()
+
+
+def find_github_brain(*, allow_create=True):
+    user = json.loads(github("user"))
+    query = (
+        '.[] | select(.name == "syncretic-mind-brain" or '
+        '.description == "Personal Syncretic Mind brain" or '
+        '((.topics // []) | index("syncretic-mind-brain"))) | @json'
+    )
+    entries = github("--paginate", "user/repos?affiliation=owner&per_page=100", "--jq", query)
+    matches = [json.loads(line) for line in entries.splitlines()]
+    if len(matches) > 1:
+        names = ", ".join(entry["full_name"] for entry in matches)
+        raise ValueError(f"Multiple brain repositories found: {names}. Choose one with clone.")
+    if matches:
+        brain = matches[0]
+    elif allow_create:
+        brain = json.loads(github(
+            "--method", "POST", "user/repos", "-f", f"name={BRAIN_NAME}",
+            "-F", "private=true", "-f", "description=Personal Syncretic Mind brain",
+        ))
+    else:
+        raise ValueError("No matching brain is visible to this GitHub account.")
+    if not brain["private"] or brain["owner"]["id"] != user["id"]:
+        raise ValueError(f"Expected a private brain owned by {user['login']}: {brain['full_name']}")
+    return brain, user
+
+
+def stage_starter_note(repo):
+    (repo / "index.md").write_text("# Personal brain\n\nUse this index to find your notes.\n")
+    git(repo, "add", "--", "index.md")
+
+
+def prepare_local_identity(repo):
+    for key, fallback in (("user.name", "Local author"), ("user.email", "author@localhost")):
+        configured = subprocess.run(["git", "-C", repo, "config", "--get", key],
+                                    text=True, capture_output=True, check=False)
+        if configured.returncode not in (0, 1):
+            configured.check_returncode()
+        if not configured.stdout.strip():
+            git(repo, "config", "--local", key, fallback)
+
+
+def initialize_empty_brain(repo, user):
+    # A fresh clone of an empty remote has an unborn HEAD.
+    if subprocess.run(["git", "-C", repo, "rev-parse", "--verify", "--quiet", "HEAD"],
+                      stdout=subprocess.DEVNULL).returncode == 0:
+        return
+    if subprocess.check_output(["git", "-C", repo, "ls-remote", "origin"]).strip():
+        raise ValueError("The remote has references but no checked-out default branch.")
+    stage_starter_note(repo)
+    email = f"{user['id']}+{user['login']}@users.noreply.github.com"
+    git(repo, "-c", f"user.name={user['login']}", "-c", f"user.email={email}",
+        "commit", "-m", "Set up personal brain")
+    git(repo, "push", "--set-upstream", "origin", "HEAD")
+
+
+def enable_sync(repo):
+    if not (repo / ".git").is_dir() or not (repo / "perfect-doc.toml").is_file():
+        raise ValueError("Choose the directory of your existing brain.")
+    command = ["git", "-C", repo]
+    if subprocess.check_output([*command, "status", "--porcelain"]).strip():
+        raise ValueError("Commit pending brain changes before enabling sync.")
+    branch = subprocess.check_output([*command, "symbolic-ref", "--short", "HEAD"],
+                                     text=True).strip()
+    refs = subprocess.check_output(
+        [*command, "for-each-ref", "--format=%(objectname)%09%(refname)", "refs/heads", "refs/tags"],
+        text=True,
+    ).splitlines()
+    if not any(ref.endswith("\trefs/heads/" + branch) for ref in refs):
+        raise ValueError("Create the first brain commit before enabling sync.")
+    remotes = subprocess.check_output([*command, "remote"], text=True).splitlines()
+    if remotes not in ([], ["origin"]):
+        raise ValueError("This brain already has a Git remote. Check its sync settings.")
+    brain, _ = find_github_brain(allow_create=not remotes)
+    url = brain["clone_url"]
+    if remotes and subprocess.check_output(
+        [*command, "remote", "get-url", "origin"], text=True
+    ).strip() != url:
+        raise ValueError("The configured remote differs from the private GitHub brain.")
+
+    credential = "credential.https://github.com.helper"
+    authenticated = [*command, "-c", credential + "=", "-c", credential + "=!gh auth git-credential"]
+    remote_refs = subprocess.check_output(
+        [*authenticated, "ls-remote", "--refs", url], text=True
+    ).splitlines()
+    if remote_refs and set(remote_refs) != set(refs):
+        raise ValueError("The GitHub brain already has different history. Both histories are intact.")
+    if not remote_refs:
+        ref_names = [ref.split("\t", 1)[1] for ref in refs]
+        leases = [f"--force-with-lease={ref}:" for ref in ref_names]
+        refspecs = [f"{ref}:{ref}" for ref in ref_names]
+        subprocess.run([*authenticated, "push", "--atomic", *leases, url, *refspecs], check=True)
+
+    if not remotes and brain.get("default_branch") != branch:
+        github("--method", "PATCH", "repos/" + brain["full_name"], "-f", "default_branch=" + branch)
+    if not remotes:
+        git(repo, "config", "--local", "--add", credential, "")
+        git(repo, "config", "--local", "--add", credential, "!gh auth git-credential")
+        git(repo, "remote", "add", "origin", url)
+    git(repo, "fetch", "origin")
+    git(repo, "branch", "--set-upstream-to", "origin/" + branch, branch)
+
+
+BRAIN_SETTING = "syncretic-mind.brain"
+
+
+def check_brain(path):
+    if not (path / "perfect-doc.toml").is_file() or not (path / ".git").exists():
+        raise ValueError(f"Brain checkout is unavailable at {path}.")
+    return path
+
+
+def resolve_brain(scope, default):
+    scope = scope.resolve(strict=True)
+    if not scope.is_dir():
+        raise ValueError(f"Choose a scope directory: {scope}")
+    for directory in (scope, *scope.parents):
+        if not (directory / ".git").exists():
+            continue
+        setting = subprocess.run(
+            ["git", "-C", directory, "config", "--local", "--get", BRAIN_SETTING],
+            text=True, stdout=subprocess.PIPE,
+        )
+        if setting.returncode == 1:
+            continue
+        setting.check_returncode()
+        brain = Path(setting.stdout.rstrip("\n"))
+        if not brain.is_absolute():
+            raise ValueError(f"Set an absolute brain path for {directory}.")
+        return check_brain(brain)
+    return check_brain(default)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    default_brain = Path.home() / "brains/personal"
+    bind = commands.add_parser("bind", help="Choose a brain for a Git project")
+    bind.add_argument("project", type=Path)
+    bind.add_argument("brain", type=Path)
+    resolve = commands.add_parser("resolve", help="Print the brain for the current scope")
+    resolve.add_argument("scope", type=Path, nargs="?", default=Path.cwd())
+    setup = commands.add_parser("setup", help="Find or create your private GitHub brain")
+    setup.add_argument("directory", type=Path, nargs="?", default=default_brain)
+    create = commands.add_parser("create", help="Create a local brain")
+    create.add_argument("directory", type=Path, nargs="?", default=default_brain)
+    sync = commands.add_parser("enable-sync", help="Publish an existing brain to private GitHub")
+    sync.add_argument("directory", type=Path, nargs="?", default=default_brain)
+    clone = commands.add_parser("clone", help="Clone a brain from its Git remote")
+    clone.add_argument("remote")
+    clone.add_argument("directory", type=Path)
+    args = parser.parse_args()
+
+    try:
+        if args.command == "resolve":
+            print(resolve_brain(args.scope, default_brain))
+            return
+        if args.command == "bind":
+            project = Path(subprocess.check_output(
+                ["git", "-C", args.project, "rev-parse", "--show-toplevel"], text=True
+            ).rstrip("\n"))
+            brain = check_brain(args.brain.resolve())
+            git(project, "config", "--local", "--replace-all", BRAIN_SETTING, str(brain))
+            print(f"Bound {project} to {brain}.")
+            return
+        destination = args.directory.absolute()
+        if args.command == "enable-sync":
+            enable_sync(destination)
+            print(f"Your brain at {destination} is ready to sync through GitHub.")
+            return
+        occupied = destination.exists() and (
+            not destination.is_dir() or any(destination.iterdir())
+        )
+        if (args.command in {"create", "setup"} and occupied and not destination.is_symlink()
+                and (destination / ".git/syncretic-tools/perfect-doc").is_file()):
+            remotes = subprocess.check_output(["git", "-C", destination, "remote"], text=True)
+            if not remotes.strip():
+                verify_existing_validation(destination)
+                prepare_local_identity(destination)
+                print(f"Your local-only brain is ready at {destination}.")
+                return
+            if args.command == "create":
+                raise ValueError("This brain has a Git remote. Choose a new directory for a local-only brain.")
+            brain, _ = find_github_brain(allow_create=False)
+            origin = subprocess.check_output(
+                ["git", "-C", destination, "config", "--get", "remote.origin.url"], text=True
+            ).strip()
+            if origin == brain["clone_url"]:
+                verify_existing_validation(destination)
+                print(f"Your brain is already set up at {destination}.")
+                return
+        if destination.is_symlink() or occupied:
+            raise ValueError(f"Choose a new or empty directory: {destination}")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=destination.parent) as staging:
+            repo = Path(staging) / "brain"
+            if args.command == "setup":
+                brain, user = find_github_brain()
+                credential = "credential.https://github.com.helper"
+                subprocess.run(["git", "clone", "-c", credential + "=",
+                                "-c", credential + "=!gh auth git-credential",
+                                "--", brain["clone_url"], repo], check=True)
+            elif args.command == "create":
+                subprocess.run(["git", "init", "--", repo], check=True)
+            else:
+                subprocess.run(["git", "clone", "--", args.remote, repo], check=True)
+            install_validator(repo)
+            install_hook(repo)
+            config = repo / "perfect-doc.toml"
+            if not config.exists():
+                if config.is_symlink():
+                    raise ValueError("The brain's perfect-doc.toml link has no target.")
+                shutil.copyfile(SKILL / "assets/perfect-doc.toml", config)
+                git(repo, "add", "--", "perfect-doc.toml")
+            if args.command == "setup":
+                initialize_empty_brain(repo, user)
+            elif args.command == "create":
+                prepare_local_identity(repo)
+                stage_starter_note(repo)
+                git(repo, "commit", "-m", "Set up personal brain")
+            repo.rename(destination)
+    except (OSError, ValueError, tarfile.TarError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"Brain setup failed: {error}\n")
+    print(f"Brain ready at {destination}. Perfect Doc will check staged files before commits.")
+
+
+if __name__ == "__main__":
+    main()

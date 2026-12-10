@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ec">
+  <meta name="description" content="Set up a private, Git-backed second brain for your AI agent. Remember decisions and bring useful context into your next session.">
+  <title>Syncretic Mind · A second brain for your agent</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="install.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <span class="brand"><span class="mark" aria-hidden="true"></span>Syncretic Mind</span>
+    <a href="https://github.com/btfranklin/syncretic-mind">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">A second brain<br>for your <em>agent.</em></h1>
+        <p class="lede">Keep decisions, preferences, and the reasons behind them in private notes your agent can recall across sessions.</p>
+        <div class="actions">
+          <button type="button" id="copy" hidden>Copy setup prompt <span aria-hidden="true">⧉</span></button>
+          <a id="guide" href="install.txt">Read the install guide <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hint" id="hint" role="status">Give the install guide to your agent and ask it to set up your brain.</p>
+        <label id="manual" hidden>Copy this prompt into your agent
+          <textarea id="prompt" readonly rows="4"></textarea>
+        </label>
+      </div>
+      <figure class="example">
+        <div class="notebook">
+          <div class="binding" aria-hidden="true"></div>
+          <div class="paper">
+            <h2>Atlas pilot</h2>
+            <p>The pilot needs a plain-text export.</p>
+            <h3>Why</h3>
+            <p>The field team works offline.</p>
+          </div>
+        </div>
+        <figcaption>An example from a project brain</figcaption>
+      </figure>
+    </section>
+    <section class="workflow" aria-label="How Syncretic Mind works">
+      <article><h2>Set up once</h2><p>Keep your brain on this computer, or sync it across sessions through a private GitHub repository.</p></article>
+      <article><h2>Remember with approval</h2><p>When work produces a useful decision, your agent offers to save it. You choose what stays.</p></article>
+      <article><h2>Recall across sessions</h2><p>When earlier work matters, your agent checks the notes and brings the source into the conversation.</p></article>
+      <article><h2>Dream overnight</h2><p>Choose a nightly review to tidy notes and find connections. Your agent asks you about conflicting facts.</p></article>
+    </section>
+  </main>
+</body>
+</html>
