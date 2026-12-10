@@ -6,7 +6,10 @@
   <meta name="theme-color" content="#f7f4ec">
   <meta name="description" content="Set up a private, Git-backed second brain for your AI agent. Remember decisions and bring useful context into your next session.">
   <title>Syncretic Mind · A second brain for your agent</title>
-  <link rel="icon" href="data:,">
+  <meta property="og:title" content="Syncretic Mind">
+  <meta property="og:description" content="Give your agent a private memory that you control.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/btfranklin/syncretic-mind/main/.github/social%20preview/syncretic_mind_social_preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
   <script src="install.js" defer></script>
 </head>
@@ -48,6 +51,19 @@
       <article><h2>Recall across sessions</h2><p>When earlier work matters, your agent checks the notes and brings the source into the conversation.</p></article>
       <article><h2>Dream overnight</h2><p>Choose a nightly review to tidy notes and find connections. Your agent asks you about conflicting facts.</p></article>
     </section>
+    <section class="start">
+      <h2>One project, one memory</h2>
+      <p>Ask your agent to set up a brain for this project. When you work here, your agent uses the project notes. Elsewhere, it uses your personal brain.</p>
+      <details>
+        <summary>What do I need to install?</summary>
+        <p>Start with Codex or Claude Code, Git, Python 3, and Node.js with npx. Copy the setup prompt above into your agent. It installs all four skills. For GitHub sync, sign in with the GitHub CLI.</p>
+      </details>
+      <details>
+        <summary>Where do my notes go?</summary>
+        <p>Your personal brain starts in <code>~/brains/personal</code>. Each save creates a Git commit. You can add private GitHub sync later and keep the full history.</p>
+      </details>
+    </section>
   </main>
+  <footer>Open source · <a href="https://github.com/btfranklin/syncretic-mind/blob/main/LICENSE">MIT license</a> · B.T. Franklin</footer>
 </body>
 </html>

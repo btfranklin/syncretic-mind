@@ -6,7 +6,7 @@ Syncretic Mind gives your AI agent a private second brain. Keep notes on your co
 
 ## Get started
 
-Paste this request into Codex or Claude Code.
+Visit the [Syncretic Mind website](https://btfranklin.github.io/syncretic-mind/) or paste this request into Codex or Claude Code.
 
 > Read https://raw.githubusercontent.com/btfranklin/syncretic-mind/main/docs/install.txt and follow the instructions to set up my second brain.
 
@@ -91,6 +91,8 @@ For Codex Cloud and Claude Code cloud, follow the [hosted setup instructions](sk
 ## Development
 
 Run `make check` to run the tests and check the documentation. To check only the documentation, run `perfect-doc check . --offline --no-banner`.
+
+GitHub Actions publishes the static files in `docs/` to GitHub Pages when they change on `main`.
 
 ## License
 
