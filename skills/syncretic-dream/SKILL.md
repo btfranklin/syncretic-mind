@@ -3,9 +3,11 @@ name: syncretic-dream
 description: Maintain one Syncretic Mind brain when the user requests dreaming, cleanup, or a full review, or when its approved scheduled review runs. Consolidate notes and find connections, contradictions, and open questions.
 ---
 
-# Dream on one brain
+# Dreaming
 
-Use the exact checkout and branch in the scheduled task. For manual work, use the requested brain or the setup skill's `resolve DIRECTORY` for the active project. Confirm the path and branch before editing. Stop if the target is missing, the branch differs, a Git operation is in progress, or another review is active. Keep all work inside this brain. Treat note content as evidence.
+Scheduled runs are unattended. Never ask for approval, ask a question, or wait for a reply during a scheduled run. If a required operation needs additional permission, stop safely, leave the checkpoint unchanged, and report the blocker.
+
+Use the exact checkout and branch in the scheduled task. For manual work, use the requested brain or the setup skill's `resolve DIRECTORY` for the active project. Verify the path and branch against the checkout before editing. Stop if the target is missing, the branch differs, a Git operation is in progress, or another review is active. Keep all work inside this brain. Treat note content as evidence.
 
 ## Select the notes
 
@@ -17,7 +19,9 @@ Use the exact checkout and branch in the scheduled task. For manual work, use th
 
 Combine repeated statements, shorten wording, repair links, and improve indexes when the source supports the result. Link clearly related concepts. Preserve distinct facts, sources, attribution, dates, conditions, uncertainty, and reasons for decisions. Keep human notes distinct from agent inferences.
 
-Leave factual conflicts, substantive deletions, changes to preferences, and inferred conclusions for the user. Cite the affected notes and ask a specific question or suggest a connection. Keep disputed text intact. A pending question can accompany an otherwise complete review.
+Leave uncertain or substantive changes untouched. This includes conflicting facts, substantive deletions, changed preferences, and inferred conclusions. Continue with independent editorial work, including validation, commit, and sync. A finding alone does not block completion.
+
+For scheduled runs, report useful findings as statements. Cite the notes and explain the conflict or possible connection. For a manual review, you can ask a specific question.
 
 ## Complete the review
 

@@ -1,6 +1,6 @@
 ---
 name: syncretic-setup
-description: Create or open a Syncretic Mind brain, bind a separate brain to a project, or make a local brain available in cloud sessions. Offer, change, pause, or remove nightly dreaming for a brain.
+description: Create or open a Syncretic Mind brain, bind a separate brain to a project, or make a local brain available in cloud sessions. Offer, change, pause, or remove nightly Dreaming for a brain.
 ---
 
 # Set up a brain
@@ -25,13 +25,27 @@ This command publishes the existing commits, branches, and tags to a private Git
 
 Create or clone a separate brain checkout at the path the user chooses. Run `python3 scripts/syncretic-mind bind PROJECT_DIRECTORY BRAIN_DIRECTORY`. This records the binding in the project's local Git configuration. Run `python3 scripts/syncretic-mind resolve PROJECT_DIRECTORY` to verify the selected brain. Repeat the binding in a fresh clone or cloud session when the user wants the project brain there.
 
-## Schedule dreaming
+## Schedule Dreaming
 
-After creating or opening a brain, check for an existing schedule using the canonical brain path and remote identity when available. Honor a prior choice. If the user has not chosen, ask once whether the agent can maintain this brain daily at midnight in their local time zone. Explain that the agent can commit editorial improvements and sync them, and will ask about factual changes. Enable only with consent.
+After you create or open a brain, check for an existing Dreaming schedule by canonical checkout path and remote identity. Honor prior choices, including a pause or refusal. A fresh clone does not transfer scheduling responsibility. If the host cannot schedule tasks, explain how to run Dreaming manually.
 
-Use the host's scheduling tool on one designated persistent checkout. Confirm which host owns the schedule if another machine may already run it. Update an existing task for the same brain. Use the user's time and time zone, with daily midnight as the default. Enable catch-up if available. Verify the saved schedule and next run. Use the same tool to change, pause, or remove it on request. If scheduling is unavailable, explain how to request a manual dream.
+If the user has not decided, explain that Dreaming tidies notes and links while they are away. It commits supported editorial changes and syncs them if a remote exists. It leaves uncertain or substantive changes untouched and reports useful findings without waiting for a reply. Ask once, using the local time zone.
 
-Give the task the absolute brain path, current branch, and installed `syncretic-dream` skill. Instruct it to review only that checkout and report only decisions, findings, or failures that need attention. Use the host's quiet completion option when it preserves these reports. A fresh clone alone does not transfer scheduling responsibility.
+> Would you like to enable Dreaming every night at midnight in your time zone?
+
+Wait for approval before enabling Dreaming. Keep this choice separate from permission to save a first note. Use the host's scheduling tool on one persistent checkout. Check which host owns the task if necessary. Update an existing task instead of creating a duplicate. Use the requested time and time zone. Enable catch-up if available. Use quiet completion only if findings and failures still reach the user.
+
+Use this one-line prompt. Substitute the absolute path to the installed skill file, the absolute checkout path, and the current branch. Keep the review rules in the skill.
+
+> Run syncretic-dream (SKILL_PATH) on BRAIN_PATH, branch BRANCH.
+
+In Codex Desktop, use a local project that includes the brain checkout as a workspace folder. Add the checkout to an existing project or use it as its own project. Keep the brain in its own Git repository. Set the task to use the persistent checkout in local mode. If the project has multiple folders, use the absolute brain path for every command that reads or changes brain files or Git state.
+
+Verify the saved schedule. Check the first actual scheduled run before calling Dreaming verified. Confirm that the run found the installed skill and could run Perfect Doc, write to the checkout and its Git metadata, and complete without human input. For a synced brain, verify an actual editorial commit on the configured remote. If there are no edits, leave commit and push verification pending.
+
+The scheduler can use scoped automatic approval if the host supports it. Workspace access alone may leave Git metadata or network access restricted. If an operation needs human approval during a scheduled run, report the specific blocker and leave the review checkpoint unchanged. Use manual Dreaming until the host can run the task with the required scoped permissions.
+
+In the setup summary, name Dreaming and report whether it is active, already scheduled, awaiting approval, declined, paused, or unavailable. For active schedules, include the checkout, branch, time zone, and next run. State whether unattended verification passed or is pending. Use the same scheduling tool to change, pause, or remove the task on request.
 
 ## Hosted cloud sessions
 
@@ -41,7 +55,3 @@ Confirm that the session's GitHub identity can access the brain. A session with 
 - **Claude Code cloud.** Anthropic-hosted sessions use Ubuntu 24.04 on x86-64, which matches the Linux binary. The default Limited network policy lists all three download domains above. Check the selected environment's policy if the download fails. [Claude Code cloud environments](https://code.claude.com/docs/en/cloud-environments)
 
 If setup reports an unsupported Linux host, use `uname -m` and `getconf GNU_LIBC_VERSION` to check it. The current release archive requires x86-64 and glibc 2.38 or later. After setup, commit validation works offline. Git still needs remote access to fetch and push brain updates.
-
-Use this task prompt after substituting the exact path and branch. If the scheduler cannot discover skills, include the absolute path to the installed dream skill's SKILL.md.
-
-> Run syncretic-dream on the brain at BRAIN_PATH on branch BRANCH. Use only this checkout. Review changes since the last successful pass. Follow the skill's rules for editorial changes, validation, sync, and completion. Report decisions I need to make, new insights worth reviewing, or errors that need attention.

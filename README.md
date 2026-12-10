@@ -21,7 +21,7 @@ The agent asks where to keep your notes. You need Git, Python 3, and Node.js wit
 - [Setup](skills/syncretic-setup/SKILL.md) creates or clones the brain and installs its commit check.
 - [Recall](skills/syncretic-recall/SKILL.md) looks up prior knowledge when it could affect the work.
 - [Remember](skills/syncretic-remember/SKILL.md) offers to save useful knowledge and waits for approval.
-- [Dream](skills/syncretic-dream/SKILL.md) maintains notes and finds connections.
+- [Dreaming](skills/syncretic-dream/SKILL.md) maintains notes and finds connections.
 
 ## Keep your brain on this computer
 
@@ -57,20 +57,20 @@ Recall and remember use the task's project directory. They check enclosing Git r
 
 The binding lives in the project repository's local Git configuration. It is shared by its Git worktrees. Repeat the binding for a separate clone or cloud checkout. The brain has its own Git history and can be set up locally or cloned from a private remote.
 
-## Review a brain
+## Dreaming
 
-Say “Dream on my project brain” for a manual review. Ask for a full review to revisit every note. During setup, you can approve a daily review at midnight in your time zone. You can change the time or pause the schedule. Each brain needs one scheduler with access to its persistent checkout.
+Say “Dream on my project brain” for a manual review. Ask for a full review to revisit every note. During setup, you can enable Dreaming at midnight in your time zone. You can change the time or pause the schedule. Each brain needs one scheduler with access to its persistent checkout.
 
-Dreaming can consolidate repetition, repair links, and commit editorial corrections. It brings conflicts and possible new insights to you. A local Git reference records the last successful review for each branch. After a missed run, the next review covers all changes since that commit.
+Dreaming can consolidate repetition, repair links, and commit editorial corrections. Scheduled runs work unattended. They sync editorial changes when a remote exists, leave uncertain or substantive changes untouched, and report useful findings or failures. A local Git reference records the last successful review for each branch. After a missed run, the next review covers all changes since that commit.
 
-### Set up a nightly review
+### Set up nightly Dreaming
 
-1. Install all four skills using the [agent guide](docs/install.txt). Existing users can repeat the installation step to add dreaming.
-2. On the computer that keeps the brain, say “Schedule dreaming for this brain every night at midnight in my time zone.” Choose another time if needed.
+1. Install all four skills using the [agent guide](docs/install.txt). Existing users can repeat the installation step to add Dreaming.
+2. On the computer that keeps the brain, say “Schedule Dreaming for this brain every night at midnight in my time zone.” Choose another time if needed.
 3. Have the agent confirm the brain path, branch, time zone, and next run. If you configure your scheduler by hand, use the [task prompt](skills/syncretic-setup/SKILL.md#schedule-dreaming) in a recurring agent task with access to the checkout and installed skills.
-4. Say “Dream on this brain now” to check the workflow. Review the resulting Git changes or questions. A review without edits creates no commit.
+4. Check the result of the first scheduled run. For a synced brain, confirm that an editorial commit reaches the private remote. A review without edits creates no commit. Say “Dream on this brain now” if you want to try a manual review.
 
-The agent host runs the schedule. A host without recurring tasks can run manual reviews. To change or stop the task, ask the agent on the scheduling computer to reschedule or disable dreaming for that brain.
+The agent host runs the schedule. A host without recurring tasks can run manual reviews. To change or stop the task, ask the agent on the scheduling computer to reschedule or disable Dreaming for that brain.
 
 ## Validate before committing
 
