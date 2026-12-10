@@ -2,7 +2,11 @@
 
 ![Syncretic Mind](https://raw.githubusercontent.com/btfranklin/syncretic-mind/main/.github/social%20preview/syncretic_mind_social_preview.jpg)
 
-Syncretic Mind gives your AI agent a private second brain. Keep notes on your computer or sync them through a private GitHub repository. You own the files and their Git history.
+**Your second brain. Powered by the agents you already use.**
+
+Syncretic Mind helps you keep track of what you learn, what you decide, and why. As you work, your AI agent offers to save useful details. You choose what to keep. In a later session, your agent can find the original notes and explain how they apply.
+
+You own the files and their Git history. Keep them on your computer or sync them through a private GitHub repository. You can switch between Codex and Claude Code and keep the same notes.
 
 ## Get started
 
