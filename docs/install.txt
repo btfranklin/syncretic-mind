@@ -1,5 +1,7 @@
 Syncretic Mind installation guide for agents
 
+Syncretic Mind support for Claude Cowork is unverified.
+
 1. Confirm whether to keep the brain on this computer or sync it through a private GitHub repository. Both options need Git and Python 3. GitHub sync also needs the GitHub CLI and a GitHub account.
 
 2. Choose one install method for this agent. If all four Syncretic Mind skills already work here, reuse them and skip installation. If the user asks to switch methods or both types are installed, help them keep one active set. Confirm before removing an existing installation. Follow the user's preference. Otherwise use the host's native plugin if available, or use npx skills if the host supports it. Ask only if the choice is unclear or needs the user's action. Explain what the commands change and honor the host's approval prompts.
@@ -33,6 +35,10 @@ If the user is working in the Claude Code interface, use these equivalent comman
 
 Reload plugins or start a new session. Check that Claude Code can invoke syncretic-mind:syncretic-setup, syncretic-mind:syncretic-recall, syncretic-mind:syncretic-remember, and syncretic-mind:syncretic-dream. The plugin cache supplies the skills. Personal skill directories are for loose skills. If a Claude Code session cannot use the shell CLI or slash commands directly, show the commands to the user.
 
+To update the Claude Code plugin, run the following, then reload plugins or start a new session. To enable auto-update, use /plugin, open Marketplaces, and select Syncretic Mind.
+
+    claude plugin update syncretic-mind@syncretic-mind
+
 npx skills
 
 Use this option for a Codex workflow that prefers loose skills or cannot use the native plugin. The command uses Node.js and npx to install all four personal skills from the public GitHub repository.
@@ -43,7 +49,7 @@ For another supported agent, use its installer target and verify discovery in th
 
 3. Open the installed setup skill. The plugin skill is named syncretic-mind:syncretic-setup in Codex and Claude Code. Claude Code users can invoke /syncretic-mind:syncretic-setup. The npx skills install exposes syncretic-setup. Run the selected command from that skill's directory.
 
-Setup installs a Git pre-commit hook. It uses Perfect Doc on PATH if available. Otherwise it downloads the latest matching binary from https://github.com/btfranklin/perfect-doc/releases and verifies its SHA-256 digest. Automatic downloads support Apple silicon and Intel Macs, and Linux x86-64 with glibc 2.38 or later. On other hosts, supply a working Perfect Doc on PATH before setup.
+Setup installs a Git pre-commit hook. It uses Perfect Doc on PATH if available. Otherwise it downloads the latest matching binary from https://github.com/btfranklin/perfect-doc/releases and checks that it matches the SHA-256 digest GitHub reports for that release asset. Automatic downloads support Apple silicon and Intel Macs, and Linux x86-64 with glibc 2.38 or later. On other hosts, supply a working Perfect Doc on PATH before setup.
 
 To create or reopen a local-only brain at ~/brains/personal, run this command. It sets up local Git and needs no GitHub account.
 
@@ -59,7 +65,7 @@ To publish an existing local-only brain to a private GitHub repository, run the 
 
 For a fresh cloud session, use setup with access to the private repository.
 
-4. Follow “Schedule Dreaming” in syncretic-setup/SKILL.md. Check for an existing schedule and honor prior choices. Explain what Dreaming does. If scheduling is available and the user has not decided, ask “Would you like to enable Dreaming every night at midnight in your time zone?” Enable it only with approval. In Codex Desktop, hand off to a dedicated Dreaming chat in a local project that includes the brain checkout. Have that chat create its own recurring task. In Claude Code Desktop, use a local scheduled task from the Code tab with the brain as its working folder. Test permissions from the task and find results in its history. On other hosts, explain the supported scheduling options or offer manual Dreaming. Use the one-line task prompt for the selected host. Scheduled runs work unattended.
+4. Follow “Schedule Dreaming” in syncretic-setup/SKILL.md. Check for an existing schedule and honor prior choices. Explain what Dreaming does. If scheduling is available and the user has not decided, ask “Would you like to enable Dreaming every night at midnight in your time zone?” Enable it only with approval. In Codex Desktop, hand off to a dedicated Dreaming chat in a local project that includes the brain checkout. Have that chat create its own recurring task. In Claude Code Desktop, create a local scheduled task with the brain as its working folder, or use the Code tab if you need to set the folder manually. Test permissions from the task and find results in its history. On other hosts, explain the supported scheduling options or offer manual Dreaming. Use the one-line task prompt for the selected host. Scheduled runs work unattended.
 
 5. Report the checkout location and verify all four skills. State whether Dreaming is active, already scheduled, awaiting approval, declined, paused, or unavailable. For an active schedule, confirm the branch, time zone, next run, and unattended verification status. In Codex Desktop, select a local project that includes the brain checkout as a workspace folder. An actual scheduled run must verify permissions. For a synced brain, confirm an editorial commit reached the private remote before calling sync verified. Report any setup or scheduling error. If the host needs a fresh chat to discover new skills, tell the user. Separately, offer to save the first note and wait for approval before saving it.
 

@@ -11,6 +11,8 @@ Find the bundled command in the installed sibling skill at `syncretic-setup/scri
 
 When useful knowledge emerges, finish the user's task and offer a specific memory at a natural break. For example, “Should I remember that Atlas needs a plain-text export because the pilot team works offline?” Group related points in one offer. Preserve conditions and uncertainty in the proposed wording.
 
+Save durable knowledge the user approves in their Syncretic Mind brain. Use host memory for instructions about how the agent works, such as coding style or tool preferences. Offer one save to the appropriate store. If host memory already contains knowledge that belongs in the brain, offer to save it to the brain only. Leave existing host memory and settings under the user's control.
+
 Wait for approval before editing the brain, making a commit, or syncing the proposed change. A direct request to remember a specific fact or correct a brain note gives approval for that change. Silence gives no approval. If the user declines, drop the offer. If the user narrows it, save only the approved part.
 
 Before editing, verify that the checkout is on `main`. For a synced brain, the configured remote's `main` is canonical. Fetch its `main` and fast-forward when possible. Check whether the approved knowledge is already there. If local and remote history diverge, reconcile them on `main` before editing or report the blocker. Preserve pending work. If unpublished commits are present, verify their scope and authorization before including them in any push. Use `main` only. Do not create branches or open pull requests.

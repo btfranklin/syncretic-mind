@@ -11,7 +11,7 @@ Find the [bundled setup command](scripts/syncretic-mind) relative to this SKILL.
 - **Private GitHub sync.** Check that the GitHub CLI is signed in to the intended account. Run `python3 scripts/syncretic-mind setup` to find or create the private brain.
 - **Specified remote.** Use `clone REMOTE DIRECTORY` when the user supplies a Git remote.
 
-Both storage options install a pre-commit hook that runs Perfect Doc. If setup cannot find Perfect Doc on PATH, it downloads the latest matching binary from [Perfect Doc releases](https://github.com/btfranklin/perfect-doc/releases) and checks its SHA-256 digest before use. Automatic downloads cover Apple silicon and Intel Macs and Linux x86-64 with glibc 2.38 or later. On other hosts, supply a working Perfect Doc executable on PATH before setup. Use a persistent directory on the user's computer for local-only storage.
+Both storage options install a pre-commit hook that runs Perfect Doc. If setup cannot find Perfect Doc on PATH, it downloads the latest matching binary from [Perfect Doc releases](https://github.com/btfranklin/perfect-doc/releases) and checks that it matches the SHA-256 digest GitHub reports for that release asset. Automatic downloads cover Apple silicon and Intel Macs and Linux x86-64 with glibc 2.38 or later. On other hosts, supply a working Perfect Doc executable on PATH before setup. Use a persistent directory on the user's computer for local-only storage.
 
 Report success after the command completes. If the remote is unavailable, report the access problem and keep the existing brain as the target.
 
@@ -47,13 +47,13 @@ When moving an existing schedule, pause it before activating the replacement. Ve
 
 ### Claude Code Desktop
 
-For a local or synced brain on this computer, open the **Code** tab in Claude Desktop and go to **Scheduled**. Create a **Local** task or select **Only on this computer**. Set the working folder to the persistent brain checkout. Keep it in local mode so the task can use the installed hook and the brain's review checkpoint. Use the approved schedule. If a task already maintains this brain, update it or move it without overlapping active schedules.
+For a local or synced brain on this computer, use a local Claude Desktop scheduled task. After consent, create or update the task with the host's scheduling tool when it is available. Set its working folder to the persistent brain checkout. If the tool uses the current session folder, start from the brain checkout and verify the saved folder. If you cannot set or verify it, use the **Scheduled** page in the **Code** tab to select **Local** or **Only on this computer** and set the working folder. Keep it in local mode so the task can use the hook and review checkpoint. Use the approved schedule and keep one active task per brain.
 
 Use this prompt with the exact brain path. The installed plugin supplies the skill in each new run session.
 
 > Run syncretic-mind:syncretic-dream on BRAIN_PATH, branch main.
 
-Open the task's history to see each run and its results. The computer must be awake and Claude Desktop must be open at the scheduled time. A CLI `/loop` ends with its session. A cloud task that runs while the computer is off needs its own access to the private Git remote, the plugin, and the brain's validation tools. Verify that environment separately before offering cloud scheduling.
+Open the task's history to see each run and its results. The computer must be awake and Claude Desktop must be open at the scheduled time. On launch or wake, Desktop runs the most recent missed task once if it was due in the last seven days. Mention this catch-up behavior in the setup summary. A CLI `/loop` ends with its session. A cloud task that runs while the computer is off needs its own access to the private Git remote, the plugin, and the brain's validation tools. Verify that environment separately before offering cloud scheduling.
 
 Use **Run now** on the task to test its permissions. Manual mode can pause for approval before editing notes or running Git commands. Keep permissions scoped to the brain checkout. The task needs to load the installed skill and scripts, read and edit notes, write Git metadata, and run Python 3, Git, and the offline Perfect Doc hook. A synced brain also needs Git credentials for the configured remote and network access to fetch and push `main`. Review any permission prompts from that test. Approve only the operations and access needed for this task. If the host cannot grant them narrowly, explain the blocker and offer manual Dreaming. Verify a scheduled run without permission prompts after the permission test.
 

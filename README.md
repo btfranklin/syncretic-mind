@@ -8,6 +8,8 @@ Syncretic Mind helps you keep track of what you learn, what you decide, and why.
 
 You own the files and their Git history. Keep them on your computer or sync them through a private GitHub repository. You can switch between Codex and Claude Code and keep the same notes.
 
+Syncretic Mind support for Claude Cowork is unverified.
+
 ## Get started
 
 Visit the [Syncretic Mind website](https://syncreticmind.com/) or paste this request into Codex or Claude Code.
@@ -36,6 +38,8 @@ In Claude Code, add the Syncretic Mind marketplace and install the plugin.
 
 Open a new Claude Code session and run `/syncretic-mind:syncretic-setup`. The plugin contains all four Syncretic Mind skills.
 
+To get updates, run `claude plugin update syncretic-mind@syncretic-mind` and reload plugins or start a fresh session. To enable automatic updates, open `/plugin`, select **Marketplaces**, and enable auto-update for Syncretic Mind.
+
 ### Install with npx skills
 
 You can install the same four skills with Node.js and `npx`. This example targets Codex.
@@ -52,6 +56,8 @@ Use the `syncretic-setup` skill to open your brain. Keep one active installation
 - [Recall](skills/syncretic-recall/SKILL.md) looks up prior knowledge when it could affect the work.
 - [Remember](skills/syncretic-remember/SKILL.md) offers to save useful knowledge and waits for approval.
 - [Dreaming](skills/syncretic-dream/SKILL.md) maintains notes and finds connections.
+
+Syncretic Mind stores durable knowledge you approve. Your agent uses host memory for instructions about how it works and offers one save per item.
 
 ## Keep your brain on this computer
 
@@ -108,7 +114,7 @@ The agent host runs the schedule. A host without recurring tasks can run manual 
 
 Every documentation commit must pass Perfect Doc. The [pre-commit script](skills/syncretic-setup/scripts/pre-commit) checks the staged tree with the repository's `perfect-doc.toml`. It checks links across the tree, including links to deleted or renamed files. A failed check stops the commit.
 
-Use the [setup command](bin/syncretic-mind) on a machine with Python 3 and Git. Setup uses an existing Perfect Doc installation when available. Otherwise it downloads the official release for the host, verifies its SHA-256 checksum, and installs the executable inside the checkout’s Git directory. This first download needs internet access. Later commits run offline. Automatic downloads support macOS on Apple silicon or Intel and Linux on x86-64. The current Linux binary requires glibc 2.38 or later. To create a local-only brain, run this command from the toolkit checkout.
+Use the [setup command](bin/syncretic-mind) on a machine with Python 3 and Git. Setup uses an existing Perfect Doc installation when available. Otherwise it downloads the official release for the host, checks that it matches the SHA-256 digest GitHub reports for that release asset, and installs the executable inside the checkout’s Git directory. This first download needs internet access. Later commits run offline. Automatic downloads support macOS on Apple silicon or Intel and Linux on x86-64. The current Linux binary requires glibc 2.38 or later. To create a local-only brain, run this command from the toolkit checkout.
 
 ```sh
 bin/syncretic-mind create ~/brains/personal

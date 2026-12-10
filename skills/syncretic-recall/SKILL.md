@@ -17,4 +17,6 @@ Search the selected snapshot's domain index and notes for the project, people, a
 
 Use current notes for present-day questions. For a past event, check the effective date in the note or source. Git history can help locate an earlier account. The commit date tells you when someone recorded the information. Where a decision affects your answer, briefly identify it and link to its note. Flag unresolved discrepancies and distinguish a missing answer from evidence that something never happened.
 
+If host memory and the brain disagree about a fact, compare the sources, dates, and scope. Prefer the record with the strongest current evidence. Report the conflict when it affects the answer. If the evidence is inconclusive, state what remains uncertain.
+
 Recall can refresh the checkout. A lookup needs no save prompt and creates no memory commit or access log.
