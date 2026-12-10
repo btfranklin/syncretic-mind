@@ -37,11 +37,13 @@ bin/syncretic-mind setup
 
 Setup finds your personal brain and opens it in `~/brains/personal`. On first use it creates the private repository `syncretic-mind-brain` in your account and pushes a validated starter note. Run the same command in a fresh session. To choose a checkout directory, pass it after `setup`.
 
+For a synced brain, the remote’s `main` is canonical. Recall refreshes from it on the first lookup for each brain in a conversation. Remember completes a save after a successful push to `main`.
+
 Setup recognizes repositories you own by the default name, the description `Personal Syncretic Mind brain`, or the GitHub topic `syncretic-mind-brain`. The description lets setup find a brain after a rename. Add the topic to identify an existing private brain with a different name and description. Setup stops if multiple repositories match.
 
 ## Use an existing local brain in the cloud
 
-Tell your agent “I want to use this brain from a cloud session too.” On the computer with the brain, the agent runs `bin/syncretic-mind enable-sync`. This requires a clean checkout and GitHub CLI access to the intended account. The command creates a private GitHub repository when needed and publishes the existing commits, branches, and tags. It connects the same checkout to the remote. In the cloud session, use the usual setup command.
+Tell your agent “I want to use this brain from a cloud session too.” On the computer with the brain, the agent runs `bin/syncretic-mind enable-sync`. This requires a clean checkout and GitHub CLI access to the intended account. The command creates a private GitHub repository when needed and publishes the full history of `main`. It connects the same checkout to the remote. In the cloud session, use the usual setup command.
 
 ## Use a project brain
 

@@ -76,7 +76,9 @@ class BrainSetupTest(unittest.TestCase):
 
     def test_create_and_fresh_clone(self):
         source = self.root / "local brain"
+        self.command("git", "config", "--global", "init.defaultBranch", "other")
         self.command(COMMAND, "create", source)
+        self.assertEqual(self.command("git", "branch", "--show-current", cwd=source).strip(), "main")
         with (source / "perfect-doc.toml").open("a") as config:
             config.write("\n# Brain-specific rules\n")
         self.command("git", "add", "perfect-doc.toml", cwd=source)
@@ -194,8 +196,11 @@ esac
         remote = self.fake_github()
         brain = self.root / "local"
         self.command(COMMAND, "create", brain)
-        self.command("git", "branch", "-m", "brain-notes", cwd=brain)
-        self.command("git", "branch", "early", cwd=brain)
+        self.command("git", "switch", "-c", "early", cwd=brain)
+        error = self.command(COMMAND, "enable-sync", brain, success=False)
+        self.assertIn("Open the brain on main", error)
+        self.assertFalse(remote.exists())
+        self.command("git", "switch", "main", cwd=brain)
         self.command("git", "tag", "-am", "Start of brain", "first-note", cwd=brain)
         self.check_commits(brain)
         before = self.command("git", "log", "--format=%H", cwd=brain)
@@ -207,9 +212,10 @@ esac
         cloud = self.root / "cloud"
         self.command(COMMAND, "setup", cloud)
         self.assertEqual(before, self.command("git", "log", "--format=%H", cwd=cloud))
-        for ref in ("refs/heads/early", "refs/tags/first-note"):
-            self.assertEqual(self.command("git", "rev-parse", ref, cwd=brain),
-                             self.command("git", "rev-parse", ref, cwd=remote))
+        self.assertEqual(
+            self.command("git", "for-each-ref", "--format=%(refname)", cwd=remote).splitlines(),
+            ["refs/heads/main"],
+        )
         self.assertTrue((cloud / "note.md").is_file())
 
     def test_enable_sync_leaves_existing_different_brain_untouched(self):

@@ -176,18 +176,28 @@ def prepare_local_identity(repo):
             git(repo, "config", "--local", key, fallback)
 
 
+def require_main(repo):
+    branch = subprocess.run(["git", "-C", repo, "symbolic-ref", "--quiet", "--short", "HEAD"],
+                            text=True, capture_output=True)
+    if branch.returncode or branch.stdout.strip() != "main":
+        raise ValueError("Open the brain on main before continuing.")
+
+
 def initialize_empty_brain(repo, user):
     # A fresh clone of an empty remote has an unborn HEAD.
     if subprocess.run(["git", "-C", repo, "rev-parse", "--verify", "--quiet", "HEAD"],
                       stdout=subprocess.DEVNULL).returncode == 0:
-        return
+        require_main(repo)
+        return False
     if subprocess.check_output(["git", "-C", repo, "ls-remote", "origin"]).strip():
         raise ValueError("The remote has references but no checked-out default branch.")
+    git(repo, "symbolic-ref", "HEAD", "refs/heads/main")
     stage_starter_note(repo)
     email = f"{user['id']}+{user['login']}@users.noreply.github.com"
     git(repo, "-c", f"user.name={user['login']}", "-c", f"user.email={email}",
         "commit", "-m", "Set up personal brain")
-    git(repo, "push", "--set-upstream", "origin", "HEAD")
+    git(repo, "push", "--no-follow-tags", "--set-upstream", "origin", "main:main")
+    return True
 
 
 def enable_sync(repo):
@@ -196,14 +206,10 @@ def enable_sync(repo):
     command = ["git", "-C", repo]
     if subprocess.check_output([*command, "status", "--porcelain"]).strip():
         raise ValueError("Commit pending brain changes before enabling sync.")
-    branch = subprocess.check_output([*command, "symbolic-ref", "--short", "HEAD"],
-                                     text=True).strip()
-    refs = subprocess.check_output(
-        [*command, "for-each-ref", "--format=%(objectname)%09%(refname)", "refs/heads", "refs/tags"],
-        text=True,
-    ).splitlines()
-    if not any(ref.endswith("\trefs/heads/" + branch) for ref in refs):
-        raise ValueError("Create the first brain commit before enabling sync.")
+    require_main(repo)
+    tip = subprocess.check_output([*command, "rev-parse", "--verify", "refs/heads/main"],
+                                  text=True).strip()
+    main_ref = tip + "\trefs/heads/main"
     remotes = subprocess.check_output([*command, "remote"], text=True).splitlines()
     if remotes not in ([], ["origin"]):
         raise ValueError("This brain already has a Git remote. Check its sync settings.")
@@ -219,22 +225,19 @@ def enable_sync(repo):
     remote_refs = subprocess.check_output(
         [*authenticated, "ls-remote", "--refs", url], text=True
     ).splitlines()
-    if remote_refs and set(remote_refs) != set(refs):
+    if remote_refs and remote_refs != [main_ref]:
         raise ValueError("The GitHub brain already has different history. Both histories are intact.")
     if not remote_refs:
-        ref_names = [ref.split("\t", 1)[1] for ref in refs]
-        leases = [f"--force-with-lease={ref}:" for ref in ref_names]
-        refspecs = [f"{ref}:{ref}" for ref in ref_names]
-        subprocess.run([*authenticated, "push", "--atomic", *leases, url, *refspecs], check=True)
+        subprocess.run([*authenticated, "push", "--no-follow-tags", url, "main:main"], check=True)
 
-    if not remotes and brain.get("default_branch") != branch:
-        github("--method", "PATCH", "repos/" + brain["full_name"], "-f", "default_branch=" + branch)
+    if not remotes and brain.get("default_branch") != "main":
+        github("--method", "PATCH", "repos/" + brain["full_name"], "-f", "default_branch=main")
     if not remotes:
         git(repo, "config", "--local", "--add", credential, "")
         git(repo, "config", "--local", "--add", credential, "!gh auth git-credential")
         git(repo, "remote", "add", "origin", url)
-    git(repo, "fetch", "origin")
-    git(repo, "branch", "--set-upstream-to", "origin/" + branch, branch)
+    git(repo, "fetch", "origin", "main")
+    git(repo, "branch", "--set-upstream-to", "origin/main", "main")
 
 
 BRAIN_SETTING = "syncretic-mind.brain"
@@ -311,6 +314,7 @@ def main():
                 and (destination / ".git/syncretic-tools/perfect-doc").is_file()):
             remotes = subprocess.check_output(["git", "-C", destination, "remote"], text=True)
             if not remotes.strip():
+                require_main(destination)
                 verify_existing_validation(destination)
                 prepare_local_identity(destination)
                 print(f"Your local-only brain is ready at {destination}.")
@@ -322,6 +326,7 @@ def main():
                 ["git", "-C", destination, "config", "--get", "remote.origin.url"], text=True
             ).strip()
             if origin == brain["clone_url"]:
+                require_main(destination)
                 verify_existing_validation(destination)
                 print(f"Your brain is already set up at {destination}.")
                 return
@@ -337,9 +342,9 @@ def main():
                                 "-c", credential + "=!gh auth git-credential",
                                 "--", brain["clone_url"], repo], check=True)
             elif args.command == "create":
-                subprocess.run(["git", "init", "--", repo], check=True)
+                subprocess.run(["git", "init", "--initial-branch=main", "--", repo], check=True)
             else:
-                subprocess.run(["git", "clone", "--", args.remote, repo], check=True)
+                subprocess.run(["git", "clone", "--single-branch", "--branch", "main", "--", args.remote, repo], check=True)
             install_validator(repo)
             install_hook(repo)
             config = repo / "perfect-doc.toml"
@@ -349,7 +354,9 @@ def main():
                 shutil.copyfile(SKILL / "assets/perfect-doc.toml", config)
                 git(repo, "add", "--", "perfect-doc.toml")
             if args.command == "setup":
-                initialize_empty_brain(repo, user)
+                if initialize_empty_brain(repo, user) and brain.get("default_branch") != "main":
+                    github("--method", "PATCH", "repos/" + brain["full_name"],
+                           "-f", "default_branch=main")
             elif args.command == "create":
                 prepare_local_identity(repo)
                 stage_starter_note(repo)

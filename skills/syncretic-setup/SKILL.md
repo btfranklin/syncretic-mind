@@ -19,7 +19,7 @@ Report success after the command completes. If the remote is unavailable, report
 
 Work on the computer that has the existing brain. Check that GitHub CLI is signed in to the intended account. Run `python3 scripts/syncretic-mind enable-sync` from the installed setup skill. Pass the existing brain directory if it differs from `~/brains/personal`. If the brain has pending edits, ask the user whether to save them before enabling sync.
 
-This command publishes the existing commits, branches, and tags to a private GitHub brain and connects the local checkout to it. If GitHub already has different history, report the conflict and keep both histories. In the cloud session, run `python3 scripts/syncretic-mind setup` with access to the same account and repository.
+This command publishes the full history of `main` to a private GitHub brain and connects the local checkout to it. Use `main` for all brain work. The configured remote’s `main` is canonical. If GitHub already has different history, report the conflict and keep both histories. In the cloud session, run `python3 scripts/syncretic-mind setup` with access to the same account and repository.
 
 ## Set a brain for a project
 
@@ -35,7 +35,7 @@ If the user has not decided, explain that Dreaming tidies notes and links while 
 
 Wait for approval before enabling Dreaming. Keep this choice separate from permission to save a first note. Use the host's scheduling tool on one persistent checkout. Check which host owns the task if necessary. Update an existing task instead of creating a duplicate. Use the requested time and time zone. Enable catch-up if available. Use quiet completion only if findings and failures still reach the user.
 
-Use this one-line prompt. Substitute the absolute path to the installed skill file, the absolute checkout path, and the current branch. Keep the review rules in the skill.
+Use this one-line prompt. Substitute the absolute path to the installed skill file, the absolute checkout path, and `main`. Keep the review rules in the skill.
 
 > Run syncretic-dream (SKILL_PATH) on BRAIN_PATH, branch BRANCH.
 
