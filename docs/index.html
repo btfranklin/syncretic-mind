@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ec">
+  <meta name="theme-color" content="#03040c">
   <meta name="description" content="Set up a private, Git-backed second brain for your AI agent. Remember decisions and bring useful context into your next session.">
   <title>Syncretic Mind · A second brain for your agent</title>
   <meta property="og:title" content="Syncretic Mind">
@@ -21,29 +21,18 @@
   <main>
     <section class="hero" aria-labelledby="title">
       <div class="intro">
-        <h1 id="title">A second brain<br>for your <em>agent.</em></h1>
+        <h1 id="title">A second brain<br><em>for your agent.</em></h1>
         <p class="lede">Keep decisions, preferences, and the reasons behind them in private notes your agent can recall across sessions.</p>
         <div class="actions">
           <button type="button" id="copy" hidden>Copy setup prompt <span aria-hidden="true">⧉</span></button>
-          <a id="guide" href="install.txt">Read the install guide <span aria-hidden="true">↗</span></a>
+          <a id="guide" href="install.txt">Install guide <span aria-hidden="true">↗</span></a>
         </div>
         <p class="hint" id="hint" role="status">Give the install guide to your agent and ask it to set up your brain.</p>
         <label id="manual" hidden>Copy this prompt into your agent
           <textarea id="prompt" readonly rows="4"></textarea>
         </label>
       </div>
-      <figure class="example">
-        <div class="notebook">
-          <div class="binding" aria-hidden="true"></div>
-          <div class="paper">
-            <h2>Atlas pilot</h2>
-            <p>The pilot needs a plain-text export.</p>
-            <h3>Why</h3>
-            <p>The field team works offline.</p>
-          </div>
-        </div>
-        <figcaption>An example from a project brain</figcaption>
-      </figure>
+      <img class="brain" src="brain.jpg" alt="" width="1254" height="1254" fetchpriority="high">
     </section>
     <section class="workflow" aria-label="How Syncretic Mind works">
       <article><h2>Set up once</h2><p>Keep your brain on this computer, or sync it across sessions through a private GitHub repository.</p></article>
