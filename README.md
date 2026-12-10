@@ -1,17 +1,23 @@
 # Syncretic Mind
 
-Syncretic Mind provides agent skills for a private, Git-backed second brain.
+![Syncretic Mind](https://raw.githubusercontent.com/btfranklin/syncretic-mind/main/.github/social%20preview/syncretic_mind_social_preview.jpg)
+
+Syncretic Mind gives your AI agent a private second brain. Keep notes on your computer or sync them through a private GitHub repository. You own the files and their Git history.
+
+## Get started
+
+Paste this request into Codex or Claude Code.
+
+> Read https://raw.githubusercontent.com/btfranklin/syncretic-mind/main/docs/install.txt and follow the instructions to set up my second brain.
+
+The agent asks where to keep your notes. You need Git, Python 3, and Node.js with `npx`. Only GitHub sync needs a GitHub account and the GitHub CLI.
+
+## How it works
 
 - [Setup](skills/syncretic-setup/SKILL.md) creates or clones the brain and installs its commit check.
 - [Recall](skills/syncretic-recall/SKILL.md) looks up prior knowledge when it could affect the work.
 - [Remember](skills/syncretic-remember/SKILL.md) offers to save useful knowledge and waits for approval.
 - [Dream](skills/syncretic-dream/SKILL.md) maintains notes and finds connections.
-
-Run `make check` to check the project. The offline documentation check is `perfect-doc check . --offline --no-banner`.
-
-## Install the skills
-
-Open the [landing page](docs/index.html) or give your agent the [installation guide](docs/install.txt). The agent uses `npx skills` to install setup, recall, remember, and dream. The setup skill includes the toolkit. It works from its installed directory.
 
 ## Keep your brain on this computer
 
@@ -39,8 +45,8 @@ Tell your agent “Use a separate brain for this project.” To set it up yourse
 
 ```sh
 bin/syncretic-mind create ~/brains/manage-ai
-bin/syncretic-mind bind ~/Development/manageai ~/brains/manage-ai
-bin/syncretic-mind resolve ~/Development/manageai
+bin/syncretic-mind bind ~/Development/atlas ~/brains/manage-ai
+bin/syncretic-mind resolve ~/Development/atlas
 ```
 
 Recall and remember use the task's project directory. They check enclosing Git repositories from the closest outward and use the first binding. With no binding, they use `~/brains/personal`. If a bound brain is unavailable, the agent reports the problem and keeps project notes out of the personal brain.
@@ -82,6 +88,10 @@ Use a new or empty destination directory. Setup installs the hook automatically 
 
 For Codex Cloud and Claude Code cloud, follow the [hosted setup instructions](skills/syncretic-setup/SKILL.md#hosted-cloud-sessions). They cover private repository access, the first download, and Linux compatibility.
 
-## Publish the site
+## Development
 
-The `docs` directory contains the static site. Publish it from the `main` branch and `/docs` folder in GitHub Pages settings. The site uses relative links and needs no application server or build step. Publish the skills and their bundled files in the repository named in the installation guide before sharing the site.
+Run `make check` to run the tests and check the documentation. To check only the documentation, run `perfect-doc check . --offline --no-banner`.
+
+## License
+
+[MIT](LICENSE) © 2026 B.T. Franklin
