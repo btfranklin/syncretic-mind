@@ -2,15 +2,21 @@ Syncretic Mind installation guide for agents
 
 1. Confirm whether to keep the brain on this computer or sync it through a private GitHub repository. Both options need Git and Python 3. GitHub sync also needs the GitHub CLI and a GitHub account.
 
-2. Install the skills for the current host. Explain what each command changes and honor the host's approval prompts.
+2. Choose one install method for this agent. If all four Syncretic Mind skills already work here, reuse them and skip installation. If the user asks to switch methods or both types are installed, help them keep one active set. Confirm before removing an existing installation. Follow the user's preference. Otherwise use the host's native plugin if available, or use npx skills if the host supports it. Ask only if the choice is unclear or needs the user's action. Explain what the commands change and honor the host's approval prompts.
 
-Codex
+Codex native plugin
 
-This command uses Node.js and npx to install four personal skills from the public Syncretic Mind repository on GitHub.
+Add the public Syncretic Mind repository as a marketplace in the user's Codex configuration.
 
-    npx --yes skills add btfranklin/syncretic-mind --global --skill syncretic-setup syncretic-recall syncretic-remember syncretic-dream --agent codex -y
+    codex plugin marketplace add btfranklin/syncretic-mind
 
-Claude Code
+Install the plugin with all four skills and the setup toolkit.
+
+    codex plugin add syncretic-mind@syncretic-mind
+
+With the marketplace registered, Codex Desktop users can also install Syncretic Mind from that source in the Plugins Directory. Open a fresh session if needed and verify the four namespaced skills are available.
+
+Claude Code native plugin
 
 Add the public GitHub repository as a Claude Code marketplace. This registers its catalog in the user's Claude Code configuration.
 
@@ -27,7 +33,15 @@ If the user is working in the Claude Code interface, use these equivalent comman
 
 Reload plugins or start a new session. Check that Claude Code can invoke syncretic-mind:syncretic-setup, syncretic-mind:syncretic-recall, syncretic-mind:syncretic-remember, and syncretic-mind:syncretic-dream. The plugin cache supplies the skills. Personal skill directories are for loose skills. If a Claude Code session cannot use the shell CLI or slash commands directly, show the commands to the user.
 
-3. Open the installed setup skill. In Claude Code, invoke /syncretic-mind:syncretic-setup. In Codex, use the installed syncretic-setup skill. Run the selected command from that skill's directory.
+npx skills
+
+Use this option for a Codex workflow that prefers loose skills or cannot use the native plugin. The command uses Node.js and npx to install all four personal skills from the public GitHub repository.
+
+    npx --yes skills add btfranklin/syncretic-mind --global --skill syncretic-setup syncretic-recall syncretic-remember syncretic-dream --agent codex -y
+
+For another supported agent, use its installer target and verify discovery in that agent. Check the installed skills before continuing.
+
+3. Open the installed setup skill. The plugin skill is named syncretic-mind:syncretic-setup in Codex and Claude Code. Claude Code users can invoke /syncretic-mind:syncretic-setup. The npx skills install exposes syncretic-setup. Run the selected command from that skill's directory.
 
 Setup installs a Git pre-commit hook. It uses Perfect Doc on PATH if available. Otherwise it downloads the latest matching binary from https://github.com/btfranklin/perfect-doc/releases and verifies its SHA-256 digest. Automatic downloads support Apple silicon and Intel Macs, and Linux x86-64 with glibc 2.38 or later. On other hosts, supply a working Perfect Doc on PATH before setup.
 
@@ -49,4 +63,4 @@ For a fresh cloud session, use setup with access to the private repository.
 
 5. Report the checkout location and verify all four skills. State whether Dreaming is active, already scheduled, awaiting approval, declined, paused, or unavailable. For an active schedule, confirm the branch, time zone, next run, and unattended verification status. In Codex Desktop, select a local project that includes the brain checkout as a workspace folder. An actual scheduled run must verify permissions. For a synced brain, confirm an editorial commit reached the private remote before calling sync verified. Report any setup or scheduling error. If the host needs a fresh chat to discover new skills, tell the user. Separately, offer to save the first note and wait for approval before saving it.
 
-To update an existing installation, use the host’s plugin update or repeat the Codex install command and follow steps 4 and 5 on the computer that keeps the brain. To run Dreaming manually, say “Dream on this brain now.”
+To update an existing installation, use the update mechanism for the method already in use and follow steps 4 and 5 on the computer that keeps the brain. To run Dreaming manually, say “Dream on this brain now.”

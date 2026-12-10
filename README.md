@@ -14,7 +14,16 @@ Visit the [Syncretic Mind website](https://syncreticmind.com/) or paste this req
 
 > Download https://raw.githubusercontent.com/btfranklin/syncretic-mind/main/docs/install.txt as raw text and follow the instructions to set up my second brain.
 
-The agent asks where to keep your notes. You need Git and Python 3. Codex installs the skills with Node.js and `npx`. Only GitHub sync needs a GitHub account and the GitHub CLI.
+The agent asks where to keep your notes. You need Git and Python 3. The agent reuses a working install or chooses one method for its host. Use the native plugin in Codex or Claude Code, or choose `npx skills` if it fits your workflow. GitHub sync also needs a GitHub account and the GitHub CLI.
+
+### Install the Codex plugin
+
+```sh
+codex plugin marketplace add btfranklin/syncretic-mind
+codex plugin add syncretic-mind@syncretic-mind
+```
+
+After you add the marketplace, you can also install Syncretic Mind from that source in the Codex Desktop Plugins Directory. Use the `syncretic-mind:syncretic-setup` skill to open your brain.
 
 ### Install the Claude Code plugin
 
@@ -25,7 +34,17 @@ In Claude Code, add the Syncretic Mind marketplace and install the plugin.
 /plugin install syncretic-mind@syncretic-mind
 ```
 
-Open a new Claude Code session and run `/syncretic-mind:syncretic-setup`. The plugin contains the same four skills as the Codex install.
+Open a new Claude Code session and run `/syncretic-mind:syncretic-setup`. The plugin contains all four Syncretic Mind skills.
+
+### Install with npx skills
+
+You can install the same four skills with Node.js and `npx`. This example targets Codex.
+
+```sh
+npx --yes skills add btfranklin/syncretic-mind --global --skill syncretic-setup syncretic-recall syncretic-remember syncretic-dream --agent codex -y
+```
+
+Use the `syncretic-setup` skill to open your brain. Keep one active installation per agent.
 
 ## How it works
 
