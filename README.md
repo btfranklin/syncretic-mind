@@ -8,7 +8,7 @@ Syncretic Mind helps you keep track of what you learn, what you decide, and why.
 
 You own the files and their Git history. Keep them on your computer or sync them through a private GitHub repository. You can switch between Codex and Claude Code and keep the same notes.
 
-Syncretic Mind support for Claude Cowork is unverified.
+We have yet to test Syncretic Mind in Claude Cowork. Use Codex or Claude Code.
 
 ## Get started
 
@@ -68,7 +68,7 @@ Tell your agent “Set up my brain on this computer only.” The setup skill cre
 With GitHub CLI (`gh`) signed in to GitHub.com, run this command from the toolkit checkout.
 
 ```sh
-bin/syncretic-mind setup
+tools/syncretic-mind setup
 ```
 
 Setup finds your personal brain and opens it in `~/brains/personal`. On first use it creates the private repository `syncretic-mind-brain` in your account and pushes a validated starter note. Run the same command in a fresh session. To choose a checkout directory, pass it after `setup`.
@@ -79,16 +79,16 @@ Setup recognizes repositories you own by the default name, the description `Pers
 
 ## Use an existing local brain in the cloud
 
-Tell your agent “I want to use this brain from a cloud session too.” On the computer with the brain, the agent runs `bin/syncretic-mind enable-sync`. This requires a clean checkout and GitHub CLI access to the intended account. The command creates a private GitHub repository when needed and publishes the full history of `main`. It connects the same checkout to the remote. In the cloud session, use the usual setup command.
+Tell your agent “I want to use this brain from a cloud session too.” On the computer with the brain, the agent runs `tools/syncretic-mind enable-sync`. This requires a clean checkout and GitHub CLI access to the intended account. The command creates a private GitHub repository when needed and publishes the full history of `main`. It connects the same checkout to the remote. In the cloud session, use the usual setup command.
 
 ## Use a project brain
 
 Tell your agent “Use a separate brain for this project.” To set it up yourself, run these commands from the toolkit checkout. Replace the example paths with your project and brain locations.
 
 ```sh
-bin/syncretic-mind create ~/brains/manage-ai
-bin/syncretic-mind bind ~/Development/atlas ~/brains/manage-ai
-bin/syncretic-mind resolve ~/Development/atlas
+tools/syncretic-mind create ~/brains/manage-ai
+tools/syncretic-mind bind ~/Development/atlas ~/brains/manage-ai
+tools/syncretic-mind resolve ~/Development/atlas
 ```
 
 Recall and remember use the task's project directory. They check enclosing Git repositories from the closest outward and use the first binding. With no binding, they use `~/brains/personal`. If a bound brain is unavailable, the agent reports the problem and keeps project notes out of the personal brain.
@@ -114,16 +114,16 @@ The agent host runs the schedule. A host without recurring tasks can run manual 
 
 Every documentation commit must pass Perfect Doc. The [pre-commit script](skills/syncretic-setup/scripts/pre-commit) checks the staged tree with the repository's `perfect-doc.toml`. It checks links across the tree, including links to deleted or renamed files. A failed check stops the commit.
 
-Use the [setup command](bin/syncretic-mind) on a machine with Python 3 and Git. Setup uses an existing Perfect Doc installation when available. Otherwise it downloads the official release for the host, checks that it matches the SHA-256 digest GitHub reports for that release asset, and installs the executable inside the checkout’s Git directory. This first download needs internet access. Later commits run offline. Automatic downloads support macOS on Apple silicon or Intel and Linux on x86-64. The current Linux binary requires glibc 2.38 or later. To create a local-only brain, run this command from the toolkit checkout.
+Use the [setup command](tools/syncretic-mind) on a machine with Python 3 and Git. Setup uses an existing Perfect Doc installation when available. Otherwise it downloads the official release for the host, checks that it matches the SHA-256 digest GitHub reports for that release asset, and installs the executable inside the checkout’s Git directory. This first download needs internet access. Later commits run offline. Automatic downloads support macOS on Apple silicon or Intel and Linux on x86-64. The current Linux binary requires glibc 2.38 or later. To create a local-only brain, run this command from the toolkit checkout.
 
 ```sh
-bin/syncretic-mind create ~/brains/personal
+tools/syncretic-mind create ~/brains/personal
 ```
 
 To clone a specific repository, use its Git remote URL. Replace the example URL with the URL of your brain.
 
 ```sh
-bin/syncretic-mind clone https://github.com/YOUR-ACCOUNT/YOUR-BRAIN.git ~/brains/personal
+tools/syncretic-mind clone https://github.com/YOUR-ACCOUNT/YOUR-BRAIN.git ~/brains/personal
 ```
 
 Use a new or empty destination directory. Setup installs the hook automatically for direct Git commits. It keeps the brain's existing Perfect Doc configuration. If the brain has no configuration, setup stages the default configuration for the first commit. A local brain can operate offline.
@@ -131,6 +131,8 @@ Use a new or empty destination directory. Setup installs the hook automatically 
 For Codex Cloud and Claude Code cloud, follow the [hosted setup instructions](skills/syncretic-setup/SKILL.md#hosted-cloud-sessions). They cover private repository access, the first download, and Linux compatibility.
 
 ## Development
+
+Claude Code plugin updates follow commits to `main`, so the Claude manifest omits a fixed `version` field.
 
 Run `make check` to run the tests and check the documentation. To check only the documentation, run `perfect-doc check . --offline --no-banner`.
 

@@ -1,6 +1,6 @@
 ---
 name: syncretic-remember
-description: Save or correct a specific fact in the user's Syncretic Mind brain. At a decision or handoff, offer a save only when new knowledge would change a future session.
+description: Save or correct approved durable knowledge in the user's Syncretic Mind brain. At a decision or handoff, offer one brain save when new knowledge would change a future session. Reserve host memory for instructions about how the agent works.
 ---
 
 # Remember useful knowledge
@@ -9,7 +9,7 @@ First identify a direct save request or a new fact, rationale, correction, prefe
 
 Find the bundled command in the installed sibling skill at `syncretic-setup/scripts/syncretic-mind`. In a Claude Code plugin session, use `${CLAUDE_PLUGIN_ROOT}/skills/syncretic-setup` as the setup skill directory. Claude substitutes the plugin root when it loads this skill. Run it with Python 3 using `resolve DIRECTORY` for the actual project. Honor an explicit brain choice. If the resolver is missing or the brain is unavailable, report the specific blocker. Use the same brain for the offer and the commit. Check the relevant note for an existing answer.
 
-When useful knowledge emerges, finish the user's task and offer a specific memory at a natural break. For example, “Should I remember that Atlas needs a plain-text export because the pilot team works offline?” Group related points in one offer. Preserve conditions and uncertainty in the proposed wording.
+When useful knowledge emerges, finish the user's task and put one specific question in your reply at the natural stopping point. For example, “Should I save in your Syncretic Mind brain that Atlas needs a plain-text export because the pilot team works offline?” A status statement about an unsaved fact leaves the user without a choice. Group related points in one offer. Preserve conditions and uncertainty in the proposed wording.
 
 Save durable knowledge the user approves in their Syncretic Mind brain. Use host memory for instructions about how the agent works, such as coding style or tool preferences. Offer one save to the appropriate store. If host memory already contains knowledge that belongs in the brain, offer to save it to the brain only. Leave existing host memory and settings under the user's control.
 

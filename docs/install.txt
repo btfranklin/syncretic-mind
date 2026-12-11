@@ -1,6 +1,6 @@
 Syncretic Mind installation guide for agents
 
-Syncretic Mind support for Claude Cowork is unverified.
+We have yet to test Syncretic Mind in Claude Cowork. Use Codex or Claude Code.
 
 1. Confirm whether to keep the brain on this computer or sync it through a private GitHub repository. Both options need Git and Python 3. GitHub sync also needs the GitHub CLI and a GitHub account.
 

@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 
-COMMAND = Path(__file__).resolve().parents[1] / "bin/syncretic-mind"
+COMMAND = Path(__file__).resolve().parents[1] / "tools/syncretic-mind"
 
 
 class BrainSetupTest(unittest.TestCase):
